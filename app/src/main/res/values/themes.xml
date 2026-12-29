@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.ChintuLiveShow" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">#56cfe1</item>
+        <item name="android:navigationBarColor">#55a630</item>
+    </style>
+</resources>
