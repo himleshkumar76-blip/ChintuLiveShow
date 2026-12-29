@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>चिंटू लाइव शो v5.0 — Pro Kids Arcade & Learning</title>
+  <title>चिंटू और शेरू भाई v6.0 — Mega Kids World!</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -20,64 +20,65 @@
     .game-shell.world-rainbow { background: linear-gradient(180deg, #ffafcc 0%, #bde0fe 35%, #caffbf 70%, #fdffb6 100%); }
     .game-shell.world-night { background: linear-gradient(180deg, #0b132b 0%, #1c2541 42%, #3a506b 75%, #2b9348 100%); }
     .game-shell.world-candy { background: linear-gradient(180deg, #f9a8d4 0%, #fde68a 45%, #fbcfe8 80%, #f472b6 100%); }
-    .game-shell.world-night .sun { background: radial-gradient(circle, #fefae0 30%, #e9c46a 90%); box-shadow: 0 0 38px rgba(254,250,224,0.85); }
-    .game-shell.world-night .cloud { background: rgba(203,213,225,0.25); }
+    .game-shell.world-jungle { background: linear-gradient(180deg, #22c55e 0%, #86efac 36%, #15803d 70%, #14532d 100%); }
     .game-shell.world-night .hill { background: linear-gradient(180deg, #1b4332, #081c15); }
     .game-shell.world-night .ground { background: linear-gradient(180deg, #2d6a4f 0%, #1b4332 100%); }
-    .game-shell.world-night .path { background: linear-gradient(180deg, #b08968 0%, #7f5539 100%); }
 
-    /* Sky & Ambient */
-    .stars-layer { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; z-index: 1; }
-    .game-shell.world-night .stars-layer { opacity: 1; }
-    .star-dot { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff9db; animation: twinkle 2.2s infinite alternate; }
-    @keyframes twinkle { from{opacity:0.25} to{opacity:1;transform:scale(1.3)} }
-    .ambient-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-    .float-spark { position: absolute; font-size: 16px; opacity: 0.68; animation: floatUp linear infinite; }
-    @keyframes floatUp { 0%{transform:translateY(105dvh) rotate(0) scale(0.7);opacity:0} 15%,85%{opacity:0.72} 100%{transform:translateY(-10dvh) rotate(360deg) scale(1.1);opacity:0} }
+    /* Sky & Meadow */
     .sky-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-    .sun { position: absolute; top: 14px; left: 16px; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle, #fff3b0 20%, #ffd166 75%, #fca311 100%); box-shadow: 0 0 28px rgba(255,209,102,0.9); animation: sunPulse 4s ease-in-out infinite; }
+    .sun { position: absolute; top: 14px; left: 16px; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle, #fff3b0 20%, #ffd166 75%, #fca311 100%); box-shadow: 0 0 28px rgba(255,209,102,0.9); animation: sunPulse 4s ease-in-out infinite; }
     @keyframes sunPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
     .cloud { position: absolute; background: rgba(255,255,255,0.92); border-radius: 999px; animation: drift linear infinite; }
-    .c1 { width: 88px; height: 26px; top: 48px; left: -100px; animation-duration: 28s; }
-    .c2 { width: 64px; height: 20px; top: 96px; left: -80px; animation-duration: 36s; animation-delay: -14s; }
+    .c1 { width: 84px; height: 24px; top: 48px; left: -100px; animation-duration: 28s; }
+    .c2 { width: 62px; height: 18px; top: 96px; left: -80px; animation-duration: 36s; animation-delay: -14s; }
     .cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
-    .cloud::before { width: 38px; height: 38px; top: -18px; left: 14px; }
-    .cloud::after { width: 28px; height: 28px; top: -12px; right: 14px; }
+    .cloud::before { width: 34px; height: 34px; top: -16px; left: 12px; }
+    .cloud::after { width: 26px; height: 26px; top: -10px; right: 12px; }
     @keyframes drift { from{transform:translateX(0)} to{transform:translateX(620px)} }
-
-    .meadow-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; z-index: 0; }
-    .hill { position: absolute; bottom: 150px; border-radius: 50%; background: linear-gradient(180deg, #52b788, #2d6a4f); }
+    .meadow-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; pointer-events: none; z-index: 0; }
+    .hill { position: absolute; bottom: 145px; border-radius: 50%; background: linear-gradient(180deg, #52b788, #2d6a4f); }
     .h1 { width: 320px; height: 190px; left: -70px; }
     .h2 { width: 360px; height: 210px; right: -90px; background: linear-gradient(180deg, #74c69d, #40916c); }
-    .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 245px; background: linear-gradient(180deg, #8ac926 0%, #55a630 100%); border-top-left-radius: 45% 28px; border-top-right-radius: 45% 28px; }
-    .path { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 206px; height: 238px; background: linear-gradient(180deg, #f4d58d 0%, #e6b86a 100%); clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%); }
+    .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(180deg, #8ac926 0%, #55a630 100%); border-top-left-radius: 45% 28px; border-top-right-radius: 45% 28px; }
+    .path { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 206px; height: 232px; background: linear-gradient(180deg, #f4d58d 0%, #e6b86a 100%); clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%); }
 
-    /* Top HUD */
-    .top-bar { position: relative; z-index: 15; display: flex; justify-content: space-between; align-items: center; padding: 7px 8px 2px; gap: 4px; flex-shrink: 0; }
-    .hud-left { display: flex; align-items: center; gap: 4px; }
-    .score-pill { display: inline-flex; align-items: center; gap: 3px; background: rgba(255,255,255,0.96); color: #b45309; font-weight: 900; font-size: 11.5px; padding: 4px 7px; border-radius: 999px; border: 2px solid #fcd34d; white-space: nowrap; }
+    /* Top HUD (Permanent Like/Share stays visible even in Clean Mode!) */
+    .top-bar { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 6px 7px 2px; gap: 3px; flex-shrink: 0; }
+    .hud-left, .controls { display: flex; align-items: center; gap: 3px; }
+    .score-pill { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,0.96); color: #b45309; font-weight: 900; font-size: 11px; padding: 3.5px 7px; border-radius: 999px; border: 2px solid #fcd34d; white-space: nowrap; }
     .coin-pill { border-color: #f59e0b; background: #fef3c7; color: #92400e; }
-    .controls { display: flex; align-items: center; gap: 3px; }
-    .pill-btn { border: none; cursor: pointer; font-weight: 800; font-size: 10px; padding: 5px 7px; border-radius: 999px; background: rgba(255,255,255,0.94); color: #1d3557; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
+    .pill-btn { border: none; cursor: pointer; font-weight: 800; font-size: 9.8px; padding: 4.5px 6.5px; border-radius: 999px; background: rgba(255,255,255,0.94); color: #1d3557; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
     .pill-btn.active { background: #ff595e; color: #fff; }
-    .pill-btn:active { transform: scale(0.93); }
+    .pill-btn.like-perm { background: linear-gradient(135deg, #f43f5e, #fb923c); color: #fff; font-weight: 900; }
 
-    /* Tab Panels */
+    /* Permanent floating CTA badge (stays even in Clean Mode!) */
+    .perm-cta {
+      position: absolute; top: 40px; right: 7px; z-index: 25;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .perm-cta button {
+      border: 1.5px solid #fff; cursor: pointer; border-radius: 999px; padding: 3px 8px;
+      font-size: 9.5px; font-weight: 900; color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+    }
+    .perm-cta .b-like { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .perm-cta .b-share { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+
+    /* Tabs */
     .tab-area { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
     .tab-panel { display: none; flex: 1; flex-direction: column; overflow: hidden; min-height: 0; }
     .tab-panel.active { display: flex; }
 
     /* XP Strip */
-    .xp-strip { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 2px 10px; flex-shrink: 0; }
-    .lv-badge { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-weight: 900; font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1.5px solid #fff; white-space: nowrap; }
-    .xp-bar { flex: 1; max-width: 170px; height: 8px; border-radius: 999px; background: rgba(15,23,42,0.35); border: 1.5px solid rgba(255,255,255,0.75); overflow: hidden; }
+    .xp-strip { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 2px 10px; flex-shrink: 0; margin-top: 16px; }
+    .lv-badge { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; font-weight: 900; font-size: 9.5px; padding: 2px 7px; border-radius: 999px; border: 1.5px solid #fff; white-space: nowrap; }
+    .xp-bar { flex: 1; max-width: 150px; height: 8px; border-radius: 999px; background: rgba(15,23,42,0.35); border: 1.5px solid rgba(255,255,255,0.75); overflow: hidden; }
     .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #fde047, #34d399, #38bdf8); transition: width 0.4s ease; }
-    .outfit-hint { font-size: 10px; font-weight: 800; color: #fff; background: rgba(15,23,42,0.55); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .outfit-hint { font-size: 9.5px; font-weight: 800; color: #fff; background: rgba(15,23,42,0.6); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
 
-    /* Play Mode Strip (scrollable for 5 modes!) */
-    .mode-bar { display: flex; gap: 5px; padding: 3px 8px 2px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+    /* Mode Bar */
+    .mode-bar { display: flex; gap: 4px; padding: 3px 7px 2px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
     .mode-bar::-webkit-scrollbar { display: none; }
-    .mode-btn { border: 2px solid rgba(255,255,255,0.75); cursor: pointer; font-weight: 900; font-size: 10.5px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.9); color: #1e293b; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .mode-btn { border: 2px solid rgba(255,255,255,0.78); cursor: pointer; font-weight: 900; font-size: 10px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1e293b; white-space: nowrap; flex-shrink: 0; }
     .mode-btn.active { background: linear-gradient(135deg, #ff595e, #ff9e00); color: #fff; border-color: #fff; }
 
     /* Creator Bar */
@@ -85,32 +86,33 @@
     .game-shell.clean-live .creator-bar,
     .game-shell.clean-live .mode-bar,
     .game-shell.clean-live .bottom-nav { display: none !important; }
-    .mini-chip { border: none; cursor: pointer; font-weight: 800; font-size: 9.2px; padding: 3.5px 6.5px; border-radius: 999px; background: rgba(15,23,42,0.78); color: #f8fafc; }
+    .mini-chip { border: none; cursor: pointer; font-weight: 800; font-size: 9px; padding: 3px 6px; border-radius: 999px; background: rgba(15,23,42,0.8); color: #f8fafc; }
     .mini-chip.on { background: #10b981; color: #052e16; }
+    .mini-chip.repeat { background: #8b5cf6; color: #fff; }
     .mini-chip.cry { background: #2563eb; color: #fff; }
-    .mini-chip.like { background: #f43f5e; color: #fff; }
 
-    /* Speech Bubble + Timer */
-    .bubble-wrap { padding: 3px 10px 0; display: flex; justify-content: center; align-items: center; gap: 6px; flex-shrink: 0; }
-    .speech-bubble { position: relative; background: #fff; border: 3px solid #ffd166; border-radius: 18px; padding: 6px 11px; text-align: center; flex: 1; box-shadow: 0 8px 18px rgba(0,0,0,0.14); cursor: pointer; }
+    /* Speech Bubble */
+    .bubble-wrap { padding: 2px 9px 0; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .speech-bubble { background: #fff; border: 3px solid #ffd166; border-radius: 17px; padding: 5px 10px; text-align: center; flex: 1; box-shadow: 0 7px 16px rgba(0,0,0,0.14); cursor: pointer; }
     .speech-bubble.spicy-alert { background: #fee2e2; border-color: #dc2626; }
     .speech-bubble.sour-alert { background: #fef9c3; border-color: #ca8a04; }
     .speech-bubble.yuck-alert { background: #dcfce7; border-color: #16a34a; }
     .speech-bubble.magic-alert { background: #f3e8ff; border-color: #9333ea; }
-    .hi-line { font-size: 14.5px; font-weight: 900; color: #d62828; line-height: 1.24; }
-    .en-line { font-size: 9.5px; font-weight: 700; color: #457b9d; margin-top: 1px; }
-    .belly-meter-wrap { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; background: #fef3c7; color: #92400e; padding: 1.5px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; }
-    .belly-bar { width: 44px; height: 6px; border-radius: 999px; background: #fde68a; overflow: hidden; }
+    .hi-line { font-size: 13.8px; font-weight: 900; color: #d62828; line-height: 1.24; }
+    .en-line { font-size: 9px; font-weight: 700; color: #457b9d; }
+    .belly-meter-wrap { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; background: #fef3c7; color: #92400e; padding: 1px 7px; border-radius: 999px; font-size: 9px; font-weight: 800; }
+    .belly-bar { width: 42px; height: 6px; border-radius: 999px; background: #fde68a; overflow: hidden; }
     .belly-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); transition: width 0.35s ease; }
-
-    .timer-ring { width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 3px solid #10b981; display: none; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; color: #0f172a; flex-shrink: 0; }
+    .boss-stack { display: none; align-items: center; gap: 3px; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 999px; padding: 1px 8px; font-size: 14px; margin-top: 2px; }
+    .boss-stack.show { display: inline-flex; }
+    .timer-ring { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid #10b981; display: none; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; color: #0f172a; flex-shrink: 0; }
     .timer-ring.show { display: flex; }
     .timer-ring.urgent { border-color: #ef4444; color: #ef4444; animation: timerPulse 0.45s infinite alternate; }
     @keyframes timerPulse { from{transform:scale(1)} to{transform:scale(1.14)} }
 
-    /* Stage & Character */
+    /* Stage & Interactive Touch-Zone Character */
     .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; position: relative; }
-    .chintu-box { position: relative; width: 210px; height: 196px; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: breathe 2.8s ease-in-out infinite; }
+    .chintu-box { position: relative; width: 204px; height: 194px; display: flex; align-items: center; justify-content: center; animation: breathe 2.8s ease-in-out infinite; }
     @keyframes breathe { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-6px) scale(1.025)} }
     .chintu-box.eating { animation: chompBounce 0.25s ease-in-out 5; }
     @keyframes chompBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.09,0.93) translateY(4px)} }
@@ -123,227 +125,198 @@
     .chintu-box.spicy { animation: spicyPanic 0.14s ease-in-out infinite; }
     @keyframes spicyPanic { 0%{transform:translate(-5px,-2px) rotate(-3deg)} 50%{transform:translate(5px,-8px) rotate(3deg)} 100%{transform:translate(-5px,-2px) rotate(-3deg)} }
     .chintu-box.sour { animation: sourSquish 0.28s ease-in-out 4; }
-    @keyframes sourSquish { 0%,100%{transform:scale(1,1)} 50%{transform:scale(0.86, 1.1)} }
+    @keyframes sourSquish { 0%,100%{transform:scale(1)} 50%{transform:scale(0.86, 1.1)} }
     .chintu-box.yuck { animation: shakeHead 0.35s ease-in-out 3; }
     @keyframes shakeHead { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-12px)} 75%{transform:translateX(12px)} }
     .chintu-box.burping { animation: burpPop 0.45s ease-in-out 2; }
     @keyframes burpPop { 0%,100%{transform:scale(1)} 40%{transform:scale(1.16,0.92)} 70%{transform:scale(0.96,1.08)} }
+    .chintu-box.ouch { animation: ouchJump 0.2s ease-in-out 4; }
+    @keyframes ouchJump { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-16px) rotate(8deg)} }
     .chintu-box.suspense { animation: suspenseWiggle 0.35s ease-in-out infinite; }
     @keyframes suspenseWiggle { 0%,100%{transform:rotate(-4deg) scale(1.03)} 50%{transform:rotate(4deg) scale(1.03)} }
 
-    .face-tint { transition: filter 0.25s ease; width: 100%; height: 100%; }
-    .chintu-box.spicy .face-tint { filter: sepia(1) hue-rotate(-52deg) saturate(4.5) brightness(0.98); }
+    .face-tint { width: 100%; height: 100%; transition: filter 0.25s; }
+    .chintu-box.spicy .face-tint { filter: sepia(1) hue-rotate(-52deg) saturate(4.5); }
     .chintu-box.sour .face-tint { filter: sepia(0.8) hue-rotate(15deg) saturate(2.4); }
     .chintu-box.yuck .face-tint { filter: sepia(0.75) hue-rotate(55deg) saturate(2.2); }
-    #bellyGroup { transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1); transform-origin: 110px 144px; }
     .eyelid { transform-origin: center; animation: blinkEye 4.2s infinite; }
     @keyframes blinkEye { 0%,92%,100%{transform:scaleY(0)} 95%,97%{transform:scaleY(1)} }
-    .tears { opacity: 0; transition: opacity 0.2s; }
-    .chintu-box.crying .tears, .chintu-box.spicy .tears, .chintu-box.yuck .tears { opacity: 1; }
-    .tear-drop { animation: tearFall 0.72s linear infinite; }
-    @keyframes tearFall { from{transform:translateY(0);opacity:1} to{transform:translateY(34px);opacity:0} }
-
-    .ear-smoke { position: absolute; top: 44px; font-size: 34px; opacity: 0; pointer-events: none; z-index: 25; }
-    .ear-smoke.left { left: 2px; }
-    .ear-smoke.right { right: 2px; }
+    .tears { opacity: 0; }
+    .chintu-box.crying .tears, .chintu-box.spicy .tears, .chintu-box.ouch .tears { opacity: 1; }
+    .ear-smoke { position: absolute; top: 40px; font-size: 32px; opacity: 0; pointer-events: none; z-index: 25; }
+    .ear-smoke.left { left: 2px; } .ear-smoke.right { right: 2px; }
     .chintu-box.spicy .ear-smoke.left { opacity: 1; animation: smokeLeft 0.55s ease-out infinite; }
     .chintu-box.spicy .ear-smoke.right { opacity: 1; animation: smokeRight 0.55s ease-out infinite; }
-    @keyframes smokeLeft { 0%{transform:translate(14px,8px) scale(0.6);opacity:1} 100%{transform:translate(-30px,-28px) scale(1.45);opacity:0} }
-    @keyframes smokeRight { 0%{transform:translate(-14px,8px) scale(0.6);opacity:1} 100%{transform:translate(30px,-28px) scale(1.45);opacity:0} }
-    .fire-tongue { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); font-size: 30px; opacity: 0; pointer-events: none; z-index: 24; }
-    .chintu-box.spicy .fire-tongue { opacity: 1; animation: fireFlicker 0.2s infinite alternate; }
-    @keyframes fireFlicker { from{transform:translateX(-50%) scale(0.9)} to{transform:translateX(-50%) scale(1.25)} }
-    .sip-cup { position: absolute; right: 8px; top: 82px; font-size: 46px; opacity: 0; pointer-events: none; transform: rotate(-20deg) scale(0.7); transition: all 0.3s ease; }
-    .chintu-box.drinking .sip-cup { opacity: 1; transform: rotate(-40deg) translate(-28px,-14px) scale(1.1); }
-    .eat-snack { position: absolute; left: 50%; top: 108px; transform: translate(-50%,-50%) scale(0); font-size: 42px; opacity: 0; pointer-events: none; z-index: 22; }
+    @keyframes smokeLeft { 0%{transform:translate(14px,8px) scale(0.6);opacity:1} 100%{transform:translate(-28px,-26px) scale(1.4);opacity:0} }
+    @keyframes smokeRight { 0%{transform:translate(-14px,8px) scale(0.6);opacity:1} 100%{transform:translate(28px,-26px) scale(1.4);opacity:0} }
+    .fire-tongue { position: absolute; top: 92px; left: 50%; transform: translateX(-50%); font-size: 28px; opacity: 0; pointer-events: none; }
+    .chintu-box.spicy .fire-tongue { opacity: 1; }
+    .sip-cup { position: absolute; right: 6px; top: 76px; font-size: 42px; opacity: 0; pointer-events: none; transition: all 0.3s; }
+    .chintu-box.drinking .sip-cup { opacity: 1; transform: rotate(-40deg) translate(-24px,-12px) scale(1.1); }
+    .eat-snack { position: absolute; left: 50%; top: 104px; transform: translate(-50%,-50%) scale(0); font-size: 40px; opacity: 0; pointer-events: none; }
     .chintu-box.eating .eat-snack { opacity: 1; animation: snackChomp 0.42s ease-in-out 3; }
     @keyframes snackChomp { 0%{transform:translate(-50%,-50%) scale(1.15)} 50%{transform:translate(-50%,-42%) scale(0.7)} 100%{transform:translate(-50%,-50%) scale(0.95)} }
-    .heart-pop { position: absolute; top: 2px; font-size: 24px; opacity: 0; pointer-events: none; }
-    .chintu-box.happy .heart-pop, .chintu-box.eating .heart-pop, .chintu-box.drinking .heart-pop { animation: floatHeart 1.1s ease-out forwards; }
-    @keyframes floatHeart { 0%{opacity:1;transform:translateY(10px) scale(0.6)} 100%{opacity:0;transform:translateY(-54px) scale(1.3)} }
-    .burp-cloud { position: absolute; top: 96px; left: 6px; font-size: 32px; opacity: 0; pointer-events: none; }
-    .chintu-box.burping .burp-cloud { animation: floatHeart 0.9s ease-out forwards; }
-    .flying-item { position: fixed; z-index: 50; font-size: 52px; pointer-events: none; transition: all 0.5s cubic-bezier(0.22,1,0.36,1); }
-    .poll-banner { background: rgba(15,23,42,0.8); color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 11px; border-radius: 999px; margin-bottom: 3px; border: 1.5px solid rgba(255,209,102,0.85); }
 
-    /* Boss Burger stack indicator */
-    .boss-stack { display: none; align-items: center; justify-content: center; gap: 3px; background: rgba(255,255,255,0.92); border: 2px solid #f59e0b; border-radius: 999px; padding: 2px 10px; font-size: 16px; margin-top: 2px; }
-    .boss-stack.show { display: inline-flex; }
+    /* Invisible Touch Zones (Head / Belly / Feet!) */
+    .touch-zone { position: absolute; left: 50%; transform: translateX(-50%); z-index: 15; cursor: pointer; background: transparent; border: none; }
+    .tz-head { top: 8px; width: 120px; height: 74px; }
+    .tz-belly { top: 92px; width: 124px; height: 64px; }
+    .tz-feet { bottom: 0; width: 132px; height: 34px; }
+    .zone-hint { font-size: 9px; font-weight: 800; color: rgba(255,255,255,0.92); background: rgba(15,23,42,0.5); padding: 1px 8px; border-radius: 999px; margin-bottom: 2px; }
 
-    /* Bottom Option Cards */
-    .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 4px 8px 8px; flex-shrink: 0; }
-    .tray.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 6px 12px 10px; }
-    .tray.cols-2 { grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 4px 10px 8px; }
-    .plate { position: relative; border: none; cursor: pointer; background: radial-gradient(circle at 50% 40%, #fff 0%, #f1f5f9 85%); border-radius: 16px; padding: 9px 3px 7px; display: flex; flex-direction: column; align-items: center; gap: 1px; border-bottom: 4px solid #cbd5e1; box-shadow: 0 6px 14px rgba(0,0,0,0.16); transition: transform 0.12s; }
+    .poll-banner { background: rgba(15,23,42,0.8); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1.5px solid rgba(255,209,102,0.85); }
+
+    /* Option Tray */
+    .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 8px 6px; flex-shrink: 0; }
+    .tray.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 5px 10px 8px; }
+    .plate { position: relative; border: none; cursor: pointer; background: radial-gradient(circle at 50% 40%, #fff 0%, #f1f5f9 85%); border-radius: 15px; padding: 8px 3px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; border-bottom: 4px solid #cbd5e1; box-shadow: 0 5px 12px rgba(0,0,0,0.16); }
     .plate.prank-card { background: radial-gradient(circle at 50% 40%, #fff7ed 0%, #ffedd5 100%); border-bottom-color: #fdba74; }
-    .plate.magic-box { background: linear-gradient(145deg, #c084fc, #9333ea 55%, #6b21a8); border-bottom-color: #4c1d95; padding: 14px 6px 10px; animation: boxShake 2s ease-in-out infinite; }
-    .plate.magic-box .plate-hi { color: #fef08a; }
-    .plate.magic-box .plate-en { color: #f3e8ff; }
+    .plate.magic-box { background: linear-gradient(145deg, #c084fc, #9333ea 55%, #6b21a8); border-bottom-color: #4c1d95; padding: 12px 4px 9px; animation: boxShake 2s ease-in-out infinite; }
+    .plate.magic-box .plate-hi { color: #fef08a; } .plate.magic-box .plate-en { color: #f3e8ff; }
     .plate.magic-box.opened { animation: none; background: linear-gradient(145deg, #fef08a, #fbbf24); border-bottom-color: #b45309; }
     .plate.magic-box.opened .plate-hi { color: #78350f; }
-    .plate.magic-box.opened .plate-en { color: #92400e; }
-    @keyframes boxShake { 0%,80%,100%{transform:rotate(0)} 85%{transform:rotate(-5deg) scale(1.03)} 92%{transform:rotate(5deg) scale(1.03)} }
-    .plate.mem-card { background: linear-gradient(145deg, #38bdf8, #2563eb); border-bottom-color: #1e3a8a; min-height: 68px; justify-content: center; }
+    @keyframes boxShake { 0%,80%,100%{transform:rotate(0)} 85%{transform:rotate(-5deg)} 92%{transform:rotate(5deg)} }
+    .plate.mem-card { background: linear-gradient(145deg, #38bdf8, #2563eb); border-bottom-color: #1e3a8a; min-height: 60px; justify-content: center; }
     .plate.mem-card.flipped, .plate.mem-card.matched { background: #fff; border-bottom-color: #cbd5e1; }
     .plate.mem-card.matched { background: #dcfce7; border-bottom-color: #16a34a; }
-    .plate:active { transform: translateY(2px) scale(0.95); }
-    .plate-num { position: absolute; top: -7px; left: -3px; width: 20px; height: 20px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; z-index: 2; }
-    .plate.hint { border-color: #ffd166; box-shadow: 0 0 0 4px rgba(255,209,102,0.9); animation: bounceHint 0.85s infinite; }
+    .plate.hint { box-shadow: 0 0 0 4px #ffd166; animation: bounceHint 0.8s infinite; }
     @keyframes bounceHint { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
-    .plate-emoji { font-size: 33px; line-height: 1.05; }
-    .plate-hi { font-size: 10px; font-weight: 800; color: #1e293b; white-space: nowrap; }
-    .plate-en { font-size: 8px; font-weight: 700; color: #64748b; }
+    .plate-num { position: absolute; top: -6px; left: -3px; width: 19px; height: 19px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 10.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+    .plate-emoji { font-size: 31px; line-height: 1.05; }
+    .plate-hi { font-size: 9.5px; font-weight: 800; color: #1e293b; white-space: nowrap; }
+    .plate-en { font-size: 7.5px; font-weight: 700; color: #64748b; }
 
-    /* GUESS TAB (Peek-a-Boo Mystery Silhouette Challenge!) */
-    .scroll-body { flex: 1; overflow-y: auto; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
-    .section-card { background: rgba(255,255,255,0.95); border: 2.5px solid #fcd34d; border-radius: 20px; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
-    .section-title { font-size: 16px; font-weight: 900; color: #9a3412; text-align: center; margin-bottom: 4px; }
-    .section-sub { font-size: 11px; font-weight: 700; color: #475569; text-align: center; margin-bottom: 8px; }
-    .peek-stage { position: relative; width: 170px; height: 170px; margin: 6px auto 10px; border-radius: 28px; background: radial-gradient(circle, #fef3c7, #fde68a); border: 4px solid #f59e0b; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: inset 0 4px 12px rgba(0,0,0,0.12); }
-    .peek-emoji { font-size: 112px; filter: brightness(0.06) blur(1px); transition: filter 0.45s ease, transform 0.45s ease; }
+    /* Shared Scrollable Card Panels */
+    .scroll-body { flex: 1; overflow-y: auto; padding: 20px 10px 10px; display: flex; flex-direction: column; gap: 9px; }
+    .section-card { background: rgba(255,255,255,0.96); border: 2.5px solid #fcd34d; border-radius: 20px; padding: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+    .section-title { font-size: 15.5px; font-weight: 900; color: #9a3412; text-align: center; margin-bottom: 3px; }
+    .section-sub { font-size: 10.5px; font-weight: 700; color: #475569; text-align: center; margin-bottom: 7px; }
+
+    /* DRIVE TAB (Jungle Runner & Vehicle Arcade!) */
+    .drive-canvas-wrap { position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 3px solid #15803d; background: #14532d; }
+    #driveCanvas { display: block; width: 100%; height: 220px; }
+    .drive-hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11.5px; font-weight: 900; color: #14532d; }
+    .drive-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .drive-btn { border: none; cursor: pointer; padding: 12px; border-radius: 16px; font-size: 14px; font-weight: 900; color: #fff; box-shadow: 0 5px 12px rgba(0,0,0,0.2); }
+    .drive-btn.jump { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .drive-btn.boost { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .vehicle-strip { display: flex; gap: 5px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; }
+    .veh-chip { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 14px; padding: 6px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 9px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+    .veh-chip.active { border-color: #16a34a; background: #dcfce7; }
+
+    /* GUESS TAB */
+    .peek-stage { position: relative; width: 158px; height: 158px; margin: 4px auto 8px; border-radius: 26px; background: radial-gradient(circle, #fef3c7, #fde68a); border: 4px solid #f59e0b; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .peek-emoji { font-size: 102px; filter: brightness(0.06) blur(1px); transition: all 0.4s; }
     .peek-stage.revealed .peek-emoji { filter: none; transform: scale(1.08); }
-    .peek-curtain { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #1e293b, #1e293b 12px, #334155 12px, #334155 24px); transition: opacity 0.45s ease; pointer-events: none; -webkit-mask-image: radial-gradient(circle 34px at var(--px, 50%) var(--py, 50%), transparent 0%, transparent 92%, black 100%); mask-image: radial-gradient(circle 34px at var(--px, 50%) var(--py, 50%), transparent 0%, transparent 92%, black 100%); }
+    .peek-curtain { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #1e293b, #1e293b 12px, #334155 12px, #334155 24px); transition: opacity 0.4s; -webkit-mask-image: radial-gradient(circle 34px at var(--px, 50%) var(--py, 50%), transparent 0%, transparent 92%, black 100%); mask-image: radial-gradient(circle 34px at var(--px, 50%) var(--py, 50%), transparent 0%, transparent 92%, black 100%); }
     .peek-stage.revealed .peek-curtain { opacity: 0; }
-    .peek-badge { position: absolute; top: 8px; right: 8px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; }
-    .hint-box { background: #eff6ff; border: 2px dashed #3b82f6; border-radius: 14px; padding: 8px 10px; text-align: center; font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px; }
-    .guess-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .guess-btn { position: relative; border: 2px solid #cbd5e1; border-bottom: 4px solid #94a3b8; border-radius: 16px; background: #fff; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; }
-    .guess-btn:active { transform: scale(0.96); }
+    .hint-box { background: #eff6ff; border: 2px dashed #3b82f6; border-radius: 12px; padding: 7px 9px; text-align: center; font-size: 11.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
+    .guess-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .guess-btn { position: relative; border: 2px solid #cbd5e1; border-bottom: 4px solid #94a3b8; border-radius: 14px; background: #fff; padding: 9px 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-weight: 800; }
     .guess-btn.correct { background: #dcfce7; border-color: #16a34a; }
     .guess-btn.wrong { background: #fee2e2; border-color: #dc2626; }
-    .reward-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 6px; }
-    .action-pill { border: none; cursor: pointer; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 800; font-size: 11px; padding: 7px 12px; border-radius: 999px; }
+    .reward-row { display: flex; justify-content: space-between; margin-top: 7px; gap: 5px; }
+    .action-pill { border: none; cursor: pointer; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; font-weight: 800; font-size: 10.5px; padding: 6px 10px; border-radius: 999px; }
 
-    /* LEARN TAB */
-    .learn-cats { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
-    .learn-cats::-webkit-scrollbar { display: none; }
-    .learn-cat { border: none; cursor: pointer; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #e2e8f0; color: #1e293b; white-space: nowrap; flex-shrink: 0; }
-    .learn-cat.active { background: #10b981; color: #fff; }
-    .learn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .learn-card { border: 2px solid #e2e8f0; border-bottom: 4px solid #cbd5e1; border-radius: 16px; background: #fff; padding: 10px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .learn-card:active { transform: scale(0.94); background: #fef3c7; }
-    .learn-big { font-size: 28px; font-weight: 900; color: #d62828; line-height: 1.1; }
-    .learn-lbl { font-size: 10px; font-weight: 800; color: #334155; text-align: center; }
+    /* LEARN TAB (FULL Varnamala, A-Z, 1-20, 12 Colors, Animals/Fruits!) */
+    .cat-strip { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-btn { border: none; cursor: pointer; padding: 6px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: #e2e8f0; color: #1e293b; white-space: nowrap; flex-shrink: 0; }
+    .cat-btn.active { background: #10b981; color: #fff; }
+    .learn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .learn-card { border: 2px solid #e2e8f0; border-bottom: 3px solid #cbd5e1; border-radius: 14px; background: #fff; padding: 8px 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .learn-card:active { transform: scale(0.94); }
+    .learn-big { font-size: 25px; font-weight: 900; color: #d62828; line-height: 1.1; }
+    .learn-lbl { font-size: 9.2px; font-weight: 800; color: #334155; text-align: center; line-height: 1.15; }
+    .color-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
 
-    /* SHOP TAB */
-    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .shop-item { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    /* SHOP & LEVELS */
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .shop-item { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 15px; padding: 9px 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
     .shop-item.equipped { border-color: #10b981; background: #ecfdf5; }
-    .shop-item-emoji { font-size: 36px; line-height: 1.1; }
-    .shop-item-name { font-size: 11.5px; font-weight: 900; color: #0f172a; }
-    .shop-buy-btn { border: none; cursor: pointer; width: 100%; padding: 6px 8px; border-radius: 999px; font-weight: 900; font-size: 10.5px; background: #f59e0b; color: #fff; }
-    .shop-buy-btn.owned { background: #2563eb; }
-    .shop-buy-btn.using { background: #10b981; }
+    .shop-buy-btn { border: none; cursor: pointer; width: 100%; padding: 5px 7px; border-radius: 999px; font-weight: 900; font-size: 10px; background: #f59e0b; color: #fff; }
+    .shop-buy-btn.owned { background: #2563eb; } .shop-buy-btn.using { background: #10b981; }
     .shop-buy-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-
-    /* LEVELS TAB */
-    .level-list { display: flex; flex-direction: column; gap: 8px; }
-    .level-row { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #cbd5e1; border-radius: 16px; padding: 10px; }
+    .level-hero { background: linear-gradient(135deg, #4f46e5, #9333ea); color: #fff; border-radius: 16px; padding: 10px; text-align: center; margin-bottom: 8px; }
+    .level-row { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 8px; margin-bottom: 6px; }
     .level-row.unlocked { border-color: #f59e0b; background: #fffbeb; }
-    .level-row.locked { opacity: 0.72; background: #f1f5f9; }
-    .level-num { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #ff595e, #ff9e00); color: #fff; font-weight: 900; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .level-num { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #ff595e, #ff9e00); color: #fff; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .level-row.locked .level-num { background: #64748b; }
     .level-info { flex: 1; }
-    .level-name { font-size: 13px; font-weight: 900; color: #0f172a; }
-    .level-req { font-size: 10px; font-weight: 700; color: #475569; }
-    .level-btn { border: none; cursor: pointer; padding: 7px 11px; border-radius: 999px; font-weight: 900; font-size: 10.5px; background: #10b981; color: #fff; white-space: nowrap; }
+    .level-name { font-size: 12px; font-weight: 900; color: #0f172a; }
+    .level-req { font-size: 9.5px; font-weight: 700; color: #475569; }
+    .level-btn { border: none; cursor: pointer; padding: 6px 10px; border-radius: 999px; font-weight: 900; font-size: 10px; background: #10b981; color: #fff; }
     .level-btn.lock { background: #64748b; }
 
-    /* BOTTOM APP NAVIGATION BAR */
-    .bottom-nav { position: relative; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(15,23,42,0.95); border-top: 2px solid #fbbf24; padding: 5px 4px 7px; gap: 2px; flex-shrink: 0; }
-    .nav-btn { border: none; background: transparent; color: #cbd5e1; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 2px; border-radius: 12px; font-size: 9.5px; font-weight: 800; transition: all 0.18s; }
-    .nav-btn span.ic { font-size: 19px; line-height: 1.05; }
-    .nav-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; transform: translateY(-2px); }
+    /* Bottom Navigation (6 Compact Tabs!) */
+    .bottom-nav { position: relative; z-index: 25; display: grid; grid-template-columns: repeat(6, 1fr); background: rgba(15,23,42,0.96); border-top: 2px solid #fbbf24; padding: 4px 2px 6px; gap: 1px; flex-shrink: 0; }
+    .nav-btn { border: none; background: transparent; color: #cbd5e1; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 1px; border-radius: 10px; font-size: 8.8px; font-weight: 800; }
+    .nav-btn .ic { font-size: 17px; line-height: 1.05; }
+    .nav-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
 
-    /* Floating Popups & Overlay */
-    .like-pop { position: absolute; top: 44px; right: 10px; z-index: 40; background: linear-gradient(135deg, #ff2d55, #ff9500); color: #fff; font-weight: 900; font-size: 11.5px; padding: 6px 11px; border-radius: 999px; border: 2px solid #fff; opacity: 0; transform: scale(0.5); pointer-events: none; transition: all 0.3s ease; }
-    .like-pop.show { opacity: 1; transform: scale(1) rotate(-3deg); }
-    .levelup-pop { position: fixed; top: 32%; left: 50%; transform: translate(-50%,-50%) scale(0.4); z-index: 90; background: linear-gradient(135deg, #fbbf24, #ef4444); color: #fff; font-weight: 900; font-size: 22px; padding: 12px 22px; border-radius: 24px; border: 4px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,0.4); text-align: center; opacity: 0; pointer-events: none; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
-    .levelup-pop.show { opacity: 1; transform: translate(-50%,-50%) scale(1.04); }
-    .toast-msg { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15,23,42,0.92); color: #fef08a; font-size: 12px; font-weight: 800; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #fbbf24; opacity: 0; pointer-events: none; z-index: 95; transition: all 0.25s ease; }
+    /* Popups */
+    .toast-msg { position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15,23,42,0.92); color: #fef08a; font-size: 11.5px; font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #fbbf24; opacity: 0; pointer-events: none; z-index: 95; transition: all 0.25s; }
     .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .start-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.65); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .start-card { background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%); border: 4px solid #fbbf24; border-radius: 28px; padding: 20px 16px; text-align: center; max-width: 350px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
-    .start-title { font-size: 22px; font-weight: 900; color: #d62828; margin: 4px 0; }
-    .start-sub { font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 12px; line-height: 1.45; }
-    .start-badges { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
-    .s-badge { background: #fff; border: 1.5px solid #fcd34d; border-radius: 999px; padding: 3px 8px; font-size: 10px; font-weight: 800; color: #92400e; }
-    .play-btn { border: none; cursor: pointer; width: 100%; background: linear-gradient(135deg, #ff595e, #ff9e00); color: #fff; font-size: 17px; font-weight: 900; padding: 12px; border-radius: 999px; box-shadow: 0 6px 16px rgba(255,89,94,0.45); }
-    .exit-clean { position: absolute; bottom: 6px; right: 6px; z-index: 30; display: none; border: none; cursor: pointer; background: rgba(15,23,42,0.5); color: #fff; font-size: 10px; padding: 4px 8px; border-radius: 999px; }
+    .flying-item { position: fixed; z-index: 50; font-size: 50px; pointer-events: none; transition: all 0.5s cubic-bezier(0.22,1,0.36,1); }
+    .exit-clean { position: absolute; bottom: 5px; right: 6px; z-index: 30; display: none; border: none; cursor: pointer; background: rgba(15,23,42,0.55); color: #fff; font-size: 9.5px; padding: 4px 8px; border-radius: 999px; }
     .game-shell.clean-live .exit-clean { display: block; }
+    .start-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.68); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .start-card { background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%); border: 4px solid #fbbf24; border-radius: 26px; padding: 18px 15px; text-align: center; max-width: 350px; width: 100%; }
+    .start-title { font-size: 21px; font-weight: 900; color: #d62828; margin: 4px 0; }
+    .start-badges { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin: 10px 0 12px; }
+    .s-badge { background: #fff; border: 1.5px solid #fcd34d; border-radius: 999px; padding: 3px 8px; font-size: 9.5px; font-weight: 800; color: #92400e; }
+    .play-btn { border: none; cursor: pointer; width: 100%; background: linear-gradient(135deg, #ff595e, #ff9e00); color: #fff; font-size: 16.5px; font-weight: 900; padding: 11px; border-radius: 999px; }
 
-    /* 16:9 YouTube Long Video Mode */
+    /* 16:9 YouTube Long Mode */
     .game-shell.mode-long { max-width: 100%; width: 100%; }
     .game-shell.mode-long #tab-play.active {
-      display: grid;
-      grid-template-columns: 42% 58%;
+      display: grid; grid-template-columns: 42% 58%;
       grid-template-rows: auto auto auto 1fr auto;
-      grid-template-areas:
-        "xp xp"
-        "mode mode"
-        "creator creator"
-        "stage bubble"
-        "stage tray";
+      grid-template-areas: "xp xp" "mode mode" "creator creator" "stage bubble" "stage tray";
       align-items: center;
     }
-    .game-shell.mode-long .xp-strip { grid-area: xp; }
+    .game-shell.mode-long .xp-strip { grid-area: xp; margin-top: 2px; }
     .game-shell.mode-long .mode-bar { grid-area: mode; justify-content: center; }
     .game-shell.mode-long .creator-bar { grid-area: creator; }
     .game-shell.mode-long .stage { grid-area: stage; height: 100%; }
-    .game-shell.mode-long .bubble-wrap { grid-area: bubble; align-self: end; padding: 4px 16px 6px; }
-    .game-shell.mode-long .tray { grid-area: tray; padding: 4px 16px 10px; }
-    .game-shell.mode-long .chintu-box { width: 230px; height: 215px; }
-    .game-shell.mode-long.clean-live #tab-play.active {
-      grid-template-rows: auto 1fr auto;
-      grid-template-areas:
-        "xp xp"
-        "stage bubble"
-        "stage tray";
-    }
+    .game-shell.mode-long .bubble-wrap { grid-area: bubble; align-self: end; }
+    .game-shell.mode-long .tray { grid-area: tray; }
   </style>
 </head>
 <body>
   <div class="game-shell" id="shell">
-    <div class="sky-decor">
-      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
-      <div class="stars-layer" id="starsLayer"></div>
-    </div>
-    <div class="ambient-layer" id="ambientLayer"></div>
-    <div class="meadow-bg">
-      <div class="hill h1"></div><div class="hill h2"></div><div class="ground"></div><div class="path"></div>
-    </div>
-
-    <div class="like-pop" id="likePop">👍 लाइक और सब्सक्राइब दबाओ!</div>
-    <div class="levelup-pop" id="levelupPop">🎉 LEVEL UP!<div id="levelupSub" style="font-size:12.5px;margin-top:4px">🪙 +10 बोनस कॉइन!</div></div>
+    <div class="sky-decor"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
+    <div class="meadow-bg"><div class="hill h1"></div><div class="hill h2"></div><div class="ground"></div><div class="path"></div></div>
     <div class="toast-msg" id="toastMsg">कॉइन मिले!</div>
 
-    <!-- Top Persistent HUD -->
+    <!-- Top Persistent Bar -->
     <div class="top-bar">
       <div class="hud-left">
         <button id="ytLiveBtn" class="pill-btn" style="background:#ef233c;color:#fff">▶ Live</button>
         <div class="score-pill coin-pill">🪙 <span id="coinText">0</span></div>
-        <div class="score-pill">🍔 <span id="scoreText">0</span></div>
+        <div class="score-pill">⭐ <span id="scoreText">0</span></div>
       </div>
       <div class="controls">
         <button id="muteBtn" class="pill-btn">🔊</button>
-        <button id="autoBtn" class="pill-btn">▶ ऑटो</button>
         <button id="formatBtn" class="pill-btn" style="background:#6d28d9;color:#fff">🖥️ 16:9</button>
         <button id="cleanLiveBtn" class="pill-btn">✨</button>
       </div>
     </div>
 
-    <!-- MAIN TAB AREA -->
-    <div class="tab-area">
+    <!-- Permanent Like & Share (stays visible even in Clean Mode!) -->
+    <div class="perm-cta">
+      <button class="b-like" id="permLikeBtn">👍 लाइक करो</button>
+      <button class="b-share" id="permShareBtn">📤 शेयर</button>
+    </div>
 
-      <!-- TAB 1: PLAY (Main Game Stage) -->
+    <div class="tab-area">
+      <!-- TAB 1: PLAY -->
       <section class="tab-panel active" id="tab-play">
         <div class="xp-strip">
           <span class="lv-badge" id="lvBadge">Lv.1</span>
           <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
-          <span class="outfit-hint" id="outfitHint">🐰 चिंटू</span>
+          <span class="outfit-hint" id="outfitHint">🦁 शेरू भाई</span>
         </div>
-
         <div class="mode-bar">
           <button class="mode-btn active" data-mode="feed">🍕 खिलाओ</button>
           <button class="mode-btn" data-mode="odd">🤔 अलग ढूँढो</button>
@@ -351,285 +324,282 @@
           <button class="mode-btn" data-mode="boss">🍔 बॉस बर्गर</button>
           <button class="mode-btn" data-mode="memory">🧠 मेमोरी</button>
         </div>
-
         <div class="creator-bar">
-          <button id="voiceoverBtn" class="mini-chip">🎙️ आवाज़</button>
+          <button id="repeatBtn" class="mini-chip repeat">🗣️ दोहराओ</button>
+          <button id="voiceoverBtn" class="mini-chip">🎙️ माइक</button>
           <button id="timerToggleBtn" class="mini-chip">⏱️ 10s</button>
           <button id="cryBtn" class="mini-chip cry">😭 भूख</button>
-          <button id="likeBtn" class="mini-chip like">👍 लाइक</button>
           <button id="burpBtn" class="mini-chip">💨 डकार</button>
-          <button id="hintVoiceBtn" class="mini-chip">💡 नंबर</button>
+          <button id="hintVoiceBtn" class="mini-chip">💡 हिंट</button>
           <button id="voiceSettingsBtn" class="mini-chip">🎵 वॉइस</button>
           <button id="updateAppBtn" class="mini-chip">🔄 अपडेट</button>
         </div>
-
         <div class="bubble-wrap">
           <div class="speech-bubble" id="speechBubble">
             <div class="hi-line" id="hiPrompt">बच्चों! मुझे ज़ोरों से भूख लगी है!</div>
-            <div class="en-line" id="enPrompt">My friend, I want ice cream!</div>
+            <div class="en-line" id="enPrompt">Tap Head, Belly or Feet!</div>
             <div class="belly-meter-wrap">
-              <span>पेट:</span>
-              <div class="belly-bar"><div class="belly-fill" id="bellyFill"></div></div>
-              <span id="bellyStatus">हल्का</span>
+              <span>पेट:</span><div class="belly-bar"><div class="belly-fill" id="bellyFill"></div></div><span id="bellyStatus">हल्का</span>
             </div>
             <div class="boss-stack" id="bossStack"></div>
           </div>
           <div class="timer-ring" id="timerRing"><span id="timerVal">10</span></div>
         </div>
-
         <div class="stage">
+          <div class="zone-hint">सिर • पेट • पैर छुओ! (Talking Fun)</div>
           <div class="chintu-box" id="chintuBox">
-            <div class="heart-pop" style="left:14px">💖</div>
-            <div class="heart-pop" style="right:14px; animation-delay:.18s">🤣</div>
-            <div class="ear-smoke left">💨</div>
-            <div class="ear-smoke right">💨</div>
-            <div class="fire-tongue">🔥</div>
-            <div class="burp-cloud">💨</div>
-            <div class="eat-snack" id="eatSnack">🍦</div>
-            <div class="sip-cup" id="sipCup">🧃</div>
-            <!-- Dynamic SVG Character + Purchased Dress/Glasses/Hat/Cape -->
-            <svg class="face-tint" id="charSvg" viewBox="0 0 220 224" aria-label="कैरेक्टर"></svg>
+            <div class="ear-smoke left">💨</div><div class="ear-smoke right">💨</div>
+            <div class="fire-tongue">🔥</div><div class="eat-snack" id="eatSnack">🍦</div><div class="sip-cup" id="sipCup">🧃</div>
+            <svg class="face-tint" id="charSvg" viewBox="0 0 220 224"></svg>
+            <!-- Body-zone buttons (Talking Tom style!) -->
+            <button class="touch-zone tz-head" id="tzHead" aria-label="सिर छुओ"></button>
+            <button class="touch-zone tz-belly" id="tzBelly" aria-label="पेट छुओ"></button>
+            <button class="touch-zone tz-feet" id="tzFeet" aria-label="पैर छुओ"></button>
           </div>
           <div class="poll-banner" id="pollBanner">👆 कौन सा नंबर? 1 • 2 • 3 • 4</div>
         </div>
-
         <div class="tray" id="tray"></div>
       </section>
 
-      <!-- TAB 2: GUESS CHALLENGE (Peek-a-Boo Hidden Silhouette — +2 Coins!) -->
+      <!-- TAB 2: JUNGLE DRIVE & JUMP ARCADE! -->
+      <section class="tab-panel" id="tab-drive">
+        <div class="scroll-body">
+          <div class="section-card">
+            <div class="section-title">🚗 जंगल सवारी & जंप रेस!</div>
+            <div class="drive-hud">
+              <span>दूरी: <b id="driveDist">0</b>m</span>
+              <span>कॉइन: <b id="driveRunCoins">0</b> 🪙</span>
+              <span id="driveStateLbl">रेडी!</span>
+            </div>
+            <div class="drive-canvas-wrap">
+              <canvas id="driveCanvas" width="380" height="220"></canvas>
+            </div>
+            <div class="drive-controls">
+              <button class="drive-btn jump" id="driveJumpBtn">⬆️ कूदो (Jump)</button>
+              <button class="drive-btn boost" id="driveStartBtn">▶️ शुरू / तेज़</button>
+            </div>
+            <div class="vehicle-strip" id="vehicleStrip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GUESS CHALLENGE (+2 Coins!) -->
       <section class="tab-panel" id="tab-guess">
         <div class="scroll-body">
           <div class="section-card">
-            <div class="section-title">🔍 गेस करो — छुपा क्या है?</div>
-            <div class="section-sub">सही जवाब पर <b>+2 कॉइन 🪙</b> मिलेंगे! हिंट पढ़ो और बताओ!</div>
-
+            <div class="section-title">🔍 गेस करो — छुपा क्या है? (+2 🪙)</div>
             <div class="peek-stage" id="peekStage">
               <div class="peek-emoji" id="peekEmoji">🥭</div>
               <div class="peek-curtain" id="peekCurtain"></div>
-              <span class="peek-badge" id="peekCoinBadge">+2 🪙</span>
             </div>
-
             <div class="hint-box" id="guessHintText">हिंट लोड हो रहा है...</div>
             <div class="guess-grid" id="guessGrid"></div>
-
             <div class="reward-row">
-              <button class="action-pill" id="peekMoveBtn" style="background:#f59e0b">🔦 और झाँको</button>
-              <button class="action-pill" id="peekHintVoiceBtn">🔊 हिंट सुनो</button>
+              <button class="action-pill" id="peekMoveBtn" style="background:#f59e0b">🔦 झाँको</button>
+              <button class="action-pill" id="peekHintVoiceBtn">🔊 सुनो</button>
               <button class="action-pill" id="peekNextBtn" style="background:#10b981">अगला ▶</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: LEARN (Kids Reading & Speaking Flashcards!) -->
+      <!-- TAB 4: FULL KIDS LEARNING -->
       <section class="tab-panel" id="tab-learn">
         <div class="scroll-body">
           <div class="section-card">
-            <div class="section-title">📚 चिंटू की पाठशाला</div>
-            <div class="section-sub">किसी भी कार्ड को छुओ — चिंटू बोलकर पढ़ाएगा और <b>+1 कॉइन 🪙</b> मिलेगा!</div>
-            <div class="learn-cats" id="learnCats"></div>
-            <div class="learn-grid" id="learnGrid" style="margin-top:8px"></div>
+            <div class="section-title">📚 पूरी पाठशाला (+1 🪙 हर कार्ड)</div>
+            <div class="cat-strip" id="learnCats"></div>
+            <div class="learn-grid" id="learnGrid"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: SHOP (Buy Characters, Dress, Glasses, Hats, Worlds with Coins!) -->
+      <!-- TAB 5: MEGA SHOP -->
       <section class="tab-panel" id="tab-shop">
         <div class="scroll-body">
           <div class="section-card">
-            <div class="section-title">🛍️ चिंटू सुपर शॉप (कॉइन: <span id="shopCoins">0</span> 🪙)</div>
-            <div class="section-sub">गेम, गेस चैलेंज और पढ़ाई से कॉइन कमाओ और नए कैरेक्टर व कपड़े खरीदो!</div>
-            <div class="learn-cats" id="shopCats">
-              <button class="learn-cat active" data-scat="chars">🐰 कैरेक्टर</button>
-              <button class="learn-cat" data-scat="outfits">👕 कपड़े/चश्मा</button>
-              <button class="learn-cat" data-scat="worlds">🌈 दुनिया</button>
+            <div class="section-title">🛍️ सुपर शॉप (कॉइन: <span id="shopCoins">0</span> 🪙)</div>
+            <div class="cat-strip" id="shopCats">
+              <button class="cat-btn active" data-scat="chars">🦁 कैरेक्टर (8)</button>
+              <button class="cat-btn" data-scat="outfits">👕 कपड़े/टोपी (10)</button>
+              <button class="cat-btn" data-scat="worlds">🌈 दुनिया (5)</button>
             </div>
-            <div class="shop-grid" id="shopGrid" style="margin-top:8px"></div>
+            <div class="shop-grid" id="shopGrid"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 5: LEVELS (Unlockable Challenge Map!) -->
+      <!-- TAB 6: LEVELS MAP -->
       <section class="tab-panel" id="tab-levels">
         <div class="scroll-body">
           <div class="section-card">
-            <div class="section-title">🏆 चैलेंज लेवल मैप</div>
-            <div class="section-sub">चैलेंज जीतो और कॉइन कमाकर आगे के मज़ेदार लेवल खोलो!</div>
-            <div class="level-list" id="levelList"></div>
+            <div class="level-hero">
+              <div style="font-size:20px;font-weight:900">🏆 खिलाड़ी लेवल <span id="lvHeroNum">1</span></div>
+              <div style="font-size:11px;margin-top:2px">कुल जीत: <b id="lvHeroWins">0</b> • कॉइन: <b id="lvHeroCoins">0</b> 🪙</div>
+            </div>
+            <div id="levelList"></div>
           </div>
         </div>
       </section>
-
     </div>
 
-    <!-- PROFESSIONAL BOTTOM APP NAVIGATION BAR -->
+    <!-- Bottom App Navigation Bar -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="play"><span class="ic">🎮</span><span>खेल</span></button>
+      <button class="nav-btn" data-tab="drive"><span class="ic">🚗</span><span>सवारी</span></button>
       <button class="nav-btn" data-tab="guess"><span class="ic">🔍</span><span>गेस</span></button>
       <button class="nav-btn" data-tab="learn"><span class="ic">📚</span><span>पढ़ाई</span></button>
       <button class="nav-btn" data-tab="shop"><span class="ic">🛍️</span><span>शॉप</span></button>
       <button class="nav-btn" data-tab="levels"><span class="ic">🏆</span><span>लेवल</span></button>
     </nav>
-
     <button class="exit-clean" id="exitCleanBtn">Show Bar</button>
   </div>
 
   <!-- Start Overlay -->
   <div class="start-overlay" id="startOverlay">
     <div class="start-card">
-      <div style="font-size:46px">🐰🥕👦🔍🛍️</div>
-      <div class="start-title">चिंटू लाइव शो v5.0!</div>
-      <div class="start-sub">प्रोफेशनल किड्स गेमिंग + पढ़ाई + शॉप + वायरल YouTube शो!</div>
+      <div style="font-size:44px">🦁🚗📚🎁🔍</div>
+      <div class="start-title">शेरू & चिंटू Mega World v6!</div>
+      <div style="font-size:11.5px;font-weight:700;color:#475569">अब पूरा हिंदी वर्णमाला, A-Z, 1-20, जंगल गाड़ी रेस, 8 कैरेक्टर और Talking Fun!</div>
       <div class="start-badges">
-        <span class="s-badge">🔍 छुपा हुआ गेस (+2 🪙)</span>
-        <span class="s-badge">🥕 गाजर, लड़का, भालू & खरगोश</span>
-        <span class="s-badge">👕 कपड़े, चश्मा, टोपी, केप</span>
-        <span class="s-badge">🍔 बॉस बर्गर & 🧠 मेमोरी</span>
-        <span class="s-badge">📚 अ-आ, ABCD, 1-20 पढ़ाई</span>
+        <span class="s-badge">🚗 जंगल गाड़ी रेस (6 गाड़ियाँ)</span>
+        <span class="s-badge">🗣️ मेरी बात दोहराओ</span>
+        <span class="s-badge">🦁 8 सुपर कैरेक्टर</span>
+        <span class="s-badge">📚 अ-अः, क-ज्ञ, A-Z, 1-20</span>
+        <span class="s-badge">👆 सिर/पेट/पैर टच रिएक्शन</span>
       </div>
-      <button class="play-btn" id="startBtn">मस्ती शुरू करें ▶</button>
+      <button class="play-btn" id="startBtn">धमाकेदार शुरुआत करें ▶</button>
     </div>
   </div>
 
   <script>
-    // ======= PERSISTENT SAVE STATE =======
     const DEFAULT_STATE = {
-      coins: 12,
-      score: 0,
-      xp: 0,
-      level: 1,
-      wins: 0,
-      unlockedLevel: 1,
-      ownedChars: ['bunny'],
-      activeChar: 'bunny',
-      ownedOutfits: [],
-      activeGlasses: null,
-      activeHead: null,
-      activeDress: null,
-      ownedWorlds: ['meadow'],
-      activeWorld: 'meadow'
+      coins: 20, score: 0, xp: 0, level: 1, wins: 0, unlockedLevel: 1,
+      ownedChars: ['sheru', 'bunny'], activeChar: 'sheru',
+      ownedOutfits: [], activeGlasses: null, activeHead: null, activeDress: null,
+      ownedWorlds: ['meadow'], activeWorld: 'meadow',
+      ownedVehicles: ['cycle'], activeVehicle: 'cycle'
     };
     let state = Object.assign({}, DEFAULT_STATE);
-    try {
-      const saved = JSON.parse(localStorage.getItem('chintu_v5_save') || 'null');
-      if (saved) state = Object.assign({}, DEFAULT_STATE, saved);
-    } catch (e) {}
-    function saveState() {
-      try { localStorage.setItem('chintu_v5_save', JSON.stringify(state)); } catch (e) {}
-      coinText.textContent = state.coins;
-      shopCoins.textContent = state.coins;
-      scoreText.textContent = state.score;
-      lvBadge.textContent = `Lv.${state.level}`;
-      xpFill.style.width = `${Math.min(100, Math.round((state.xp / 100) * 100))}%`;
-    }
+    try { const s = JSON.parse(localStorage.getItem('chintu_v6_save') || 'null'); if (s) state = Object.assign({}, DEFAULT_STATE, s); } catch(e){}
 
-    // ======= DATA CATALOGS =======
-    const YUMMY_ITEMS = [
-      { id: 'icecream', hi: 'आइसक्रीम', en: 'ice cream', emoji: '🍦', type: 'eat', fill: 1.0, hint: 'यह बहुत ठंडी होती है और गर्मी में पिघलती है!' },
-      { id: 'chocolate', hi: 'चॉकलेट', en: 'chocolate', emoji: '🍫', type: 'eat', fill: 1.2, hint: 'यह भूरी और बहुत मीठी होती है, सब बच्चों की फ़ेवरेट!' },
-      { id: 'lollipop', hi: 'लॉलीपॉप', en: 'lollipop', emoji: '🍭', type: 'eat', fill: 0.7, hint: 'यह डंडी पर लगी गोल-गोल मीठी मिठाई है!' },
-      { id: 'cake', hi: 'केक', en: 'cake', emoji: '🍰', type: 'eat', fill: 1.3, hint: 'बर्थडे पर हम इसे काटते हैं और मोमबत्ती बुझाते हैं!' },
-      { id: 'cupcake', hi: 'कपकेक', en: 'cupcake', emoji: '🧁', type: 'eat', fill: 1.0, hint: 'छोटे से कप में बना क्रीम वाला मीठा केक!' },
-      { id: 'donut', hi: 'डोनट', en: 'donut', emoji: '🍩', type: 'eat', fill: 1.1, hint: 'यह गोल होता है और इसके बीच में छेद होता है!' },
-      { id: 'cookie', hi: 'बिस्कुट', en: 'cookie', emoji: '🍪', type: 'eat', fill: 0.8, hint: 'दूध में डुबोकर खाने वाली गोल कुरकुरी चीज़!' },
-      { id: 'mango', hi: 'आम', en: 'mango', emoji: '🥭', type: 'eat', fill: 1.0, hint: 'यह पीला होता है और इसे फलों का राजा कहते हैं!' },
-      { id: 'kiwi', hi: 'कीवी', en: 'kiwi', emoji: '🥝', type: 'eat', fill: 0.8, hint: 'बाहर से भूरा और अंदर से हरा खट्टा-मीठा फल!' },
-      { id: 'strawberry', hi: 'स्ट्रॉबेरी', en: 'strawberry', emoji: '🍓', type: 'eat', fill: 0.8, hint: 'लाल रंग का छोटा फल जिस पर छोटे-छोटे दाने होते हैं!' },
-      { id: 'banana', hi: 'केला', en: 'banana', emoji: '🍌', type: 'eat', fill: 0.9, hint: 'पीले छिलके वाला लंबा फल जो बंदर को बहुत पसंद है!' },
-      { id: 'apple', hi: 'सेब', en: 'apple', emoji: '🍎', type: 'eat', fill: 0.9, hint: 'लाल रंग का मीठा फल — रोज़ एक खाओ डॉक्टर भगाओ!' },
-      { id: 'watermelon', hi: 'तरबूज़', en: 'watermelon', emoji: '🍉', type: 'eat', fill: 1.2, hint: 'बाहर से हरा, अंदर से लाल और काले बीजों वाला फल!' },
-      { id: 'grapes', hi: 'अंगूर', en: 'grapes', emoji: '🍇', type: 'eat', fill: 0.8, hint: 'छोटे-छोटे दानों के गुच्छे में मिलने वाला फल!' },
-      { id: 'orange', hi: 'संतरा', en: 'orange', emoji: '🍊', type: 'eat', fill: 0.9, hint: 'गोल और नारंगी रंग का रसीला फल!' },
-      { id: 'pineapple', hi: 'अनानास', en: 'pineapple', emoji: '🍍', type: 'eat', fill: 1.0, hint: 'सिर पर काँटों का ताज पहनने वाला पीला फल!' },
-      { id: 'pizza', hi: 'पिज़्ज़ा', en: 'pizza', emoji: '🍕', type: 'eat', fill: 1.4, hint: 'गोल और चीज़ से भरा तिकोना टुकड़ा!' },
-      { id: 'burger', hi: 'बर्गर', en: 'burger', emoji: '🍔', type: 'eat', fill: 1.5, hint: 'दो बन के बीच टिक्की और चीज़ वाली टेस्टी चीज़!' },
-      { id: 'fries', hi: 'फ्रेंच फ्राइज़', en: 'fries', emoji: '🍟', type: 'eat', fill: 1.0, hint: 'आलू से बनी लंबी कुरकुरी गोल्डन स्टिक्स!' },
-      { id: 'noodles', hi: 'नूडल्स', en: 'noodles', emoji: '🍜', type: 'eat', fill: 1.2, hint: 'चम्मच से लपेटकर खाने वाली लंबी-लंबी मैगी जैसी चीज़!' },
-      { id: 'momos', hi: 'मोमो', en: 'momos', emoji: '🥟', type: 'eat', fill: 1.0, hint: 'भाप में पकी सफ़ेद छोटी पोटली और लाल चटनी!' },
-      { id: 'popcorn', hi: 'पॉपकॉर्न', en: 'popcorn', emoji: '🍿', type: 'eat', fill: 0.8, hint: 'फ़िल्म देखते समय खाते हैं, मक्के से फूटकर बनता है!' },
-      { id: 'corn', hi: 'भुट्टा', en: 'corn', emoji: '🌽', type: 'eat', fill: 0.9, hint: 'पीले दानों वाला, बारिश में भूनकर खाते हैं!' },
-      { id: 'carrot', hi: 'गाजर', en: 'carrot', emoji: '🥕', type: 'eat', fill: 0.8, hint: 'नारंगी रंग की सब्ज़ी जो खरगोश को सबसे ज़्यादा पसंद है!' },
-      { id: 'juice', hi: 'आम का जूस', en: 'mango juice', emoji: '🧃', type: 'drink', fill: 0.9, hint: 'स्ट्रॉ लगाकर पीते हैं, पीले फल का ठंडा रस!' },
-      { id: 'milk', hi: 'दूध', en: 'milk', emoji: '🥛', type: 'drink', fill: 1.0, hint: 'सफ़ेद रंग का पीने वाला, इससे हड्डियाँ मज़बूत होती हैं!' },
-      { id: 'shake', hi: 'मिल्कशेक', en: 'shake', emoji: '🥤', type: 'drink', fill: 1.1, hint: 'ठंडा मीठा ग्लास और ऊपर से स्ट्रॉ!' }
-    ];
-
-    const PRANK_ITEMS = [
-      { id: 'chilli', hi: 'लाल मिर्ची', en: 'HOT chilli', emoji: '🌶️', prank: 'spicy' },
-      { id: 'lemon', hi: 'खट्टा नींबू', en: 'sour lemon', emoji: '🍋', prank: 'sour' },
-      { id: 'onion', hi: 'कच्चा प्याज़', en: 'raw onion', emoji: '🧅', prank: 'yuck' },
-      { id: 'karela', hi: 'कड़वा करेला', en: 'bitter gourd', emoji: '🥒', prank: 'yuck' }
-    ];
-
-    const BOX_SURPRISES = [
-      { kind: 'mega', emoji: '🎂', hi: 'बर्थडे केक!', en: 'MEGA CAKE!', xp: 40, coins: 4, msg: 'वाह! मैजिक बॉक्स से विशाल बर्थडे केक निकला! +4 कॉइन!' },
-      { kind: 'mega', emoji: '💎', hi: 'हीरा जैकपॉट!', en: 'JACKPOT!', xp: 50, coins: 6, msg: 'जैकपॉट! हीरा मिल गया! पूरे 6 कॉइन मिले बच्चों!' },
-      { kind: 'yummy', emoji: '🍫', hi: 'जादुई चॉकलेट', en: 'Magic Choco', xp: 20, coins: 2, msg: 'अम अम अम! बॉक्स में मीठी चॉकलेट थी! +2 कॉइन!' },
-      { kind: 'prank', emoji: '🌶️', hi: 'मिर्ची प्रैंक!', en: 'CHILLI PRANK!', xp: 10, coins: 1, msg: 'आह्ह! धोखा हो गया! बॉक्स में तो तीखी लाल मिर्ची थी! कान से धुआँ निकल गया!' }
-    ];
-
+    // 8 Original Cartoon-Hero Characters (copyright-safe!)
     const SHOP_CHARS = [
-      { id: 'bunny', name: 'चिंटू खरगोश', emoji: '🐰', price: 0, fur: '#ff8fab', furLight: '#ffd1dc', furDark: '#fb6f92', stroke: '#ff4d6d', ears: 'bunny' },
-      { id: 'carrot', name: 'गाजर बॉय', emoji: '🥕', price: 10, fur: '#fb923c', furLight: '#fed7aa', furDark: '#ea580c', stroke: '#c2410c', ears: 'carrot' },
-      { id: 'boy', name: 'छोटू भाई', emoji: '👦', price: 14, fur: '#f3c6a5', furLight: '#fde8d7', furDark: '#d99e75', stroke: '#9a6b48', ears: 'boy' },
-      { id: 'bear', name: 'भूरा भालू', emoji: '🐻', price: 18, fur: '#a16207', furLight: '#d97706', furDark: '#78350f', stroke: '#451a03', ears: 'bear' },
-      { id: 'cat', name: 'किट्टी बिल्ली', emoji: '🐱', price: 22, fur: '#facc15', furLight: '#fef08a', furDark: '#eab308', stroke: '#a16207', ears: 'cat' },
-      { id: 'lion', name: 'शेरू राजा', emoji: '🦁', price: 30, fur: '#f59e0b', furLight: '#fde68a', furDark: '#b45309', stroke: '#78350f', ears: 'lion' }
+      { id: 'sheru', name: 'शेरू भाई', emoji: '🦁', price: 0, fur: '#f59e0b', light: '#fde68a', dark: '#b45309', stroke: '#78350f', type: 'lion' },
+      { id: 'bunny', name: 'चिंटू खरगोश', emoji: '🐰', price: 0, fur: '#ff8fab', light: '#ffd1dc', dark: '#fb6f92', stroke: '#ff4d6d', type: 'bunny' },
+      { id: 'robo', name: 'रोबो बडी', emoji: '🤖', price: 15, fur: '#38bdf8', light: '#bae6fd', dark: '#0284c7', stroke: '#0369a1', type: 'robo' },
+      { id: 'chhotu', name: 'छोटू हीरो', emoji: '👦', price: 12, fur: '#f3c6a5', light: '#fde8d7', dark: '#d99e75', stroke: '#9a6b48', type: 'boy' },
+      { id: 'carrot', name: 'गाजर बॉय', emoji: '🥕', price: 10, fur: '#fb923c', light: '#fed7aa', dark: '#ea580c', stroke: '#c2410c', type: 'carrot' },
+      { id: 'panda', name: 'गोलू पांडा', emoji: '🐼', price: 18, fur: '#f8fafc', light: '#ffffff', dark: '#cbd5e1', stroke: '#1e293b', type: 'panda' },
+      { id: 'bear', name: 'भूरा भालू', emoji: '🐻', price: 16, fur: '#a16207', light: '#d97706', dark: '#78350f', stroke: '#451a03', type: 'bear' },
+      { id: 'tiger', name: 'टाइगर राजू', emoji: '🐯', price: 24, fur: '#f97316', light: '#fdba74', dark: '#c2410c', stroke: '#7c2d12', type: 'tiger' }
     ];
 
     const SHOP_OUTFITS = [
       { id: 'shades', slot: 'glasses', name: 'कूल चश्मा', emoji: '😎', price: 6 },
-      { id: 'starglasses', slot: 'glasses', name: 'स्टार चश्मा', emoji: '🤩', price: 10 },
+      { id: 'stars', slot: 'glasses', name: 'स्टार चश्मा', emoji: '🤩', price: 10 },
+      { id: 'hearts', slot: 'glasses', name: 'हार्ट चश्मा', emoji: '😍', price: 10 },
       { id: 'crown', slot: 'head', name: 'गोल्डन क्राउन', emoji: '👑', price: 12 },
-      { id: 'partyhat', slot: 'head', name: 'बर्थडे टोपी', emoji: '🎩', price: 8 },
-      { id: 'cape', slot: 'dress', name: 'सुपरहीरो केप', emoji: '🦸', price: 16 },
-      { id: 'vest', slot: 'dress', name: 'रॉयल जैकेट', emoji: '🦺', price: 14 }
+      { id: 'cap', slot: 'head', name: 'हीरो कैप', emoji: '🧢', price: 8 },
+      { id: 'partyhat', slot: 'head', name: 'पार्टी टोपी', emoji: '🎉', price: 8 },
+      { id: 'wizard', slot: 'head', name: 'जादुई टोपी', emoji: '🧙', price: 14 },
+      { id: 'cape', slot: 'dress', name: 'सुपरहीरो केप', emoji: '🦸', price: 15 },
+      { id: 'vest', slot: 'dress', name: 'रॉयल जैकेट', emoji: '🦺', price: 12 },
+      { id: 'tie', slot: 'dress', name: 'कूल टाई', emoji: '👔', price: 9 }
     ];
 
     const SHOP_WORLDS = [
       { id: 'meadow', name: 'हरा बगीचा', emoji: '🌞', cls: '', price: 0 },
+      { id: 'jungle', name: 'घना जंगल', emoji: '🌴', cls: 'world-jungle', price: 8 },
       { id: 'rainbow', name: 'इंद्रधनुष', emoji: '🌈', cls: 'world-rainbow', price: 10 },
       { id: 'night', name: 'सितारों रात', emoji: '🌙', cls: 'world-night', price: 12 },
-      { id: 'candy', name: 'कैंडी लैंड', emoji: '🍭', cls: 'world-candy', price: 18 }
+      { id: 'candy', name: 'कैंडी लैंड', emoji: '🍭', cls: 'world-candy', price: 16 }
     ];
 
-    const LEVELS_DATA = [
-      { lv: 1, name: 'मस्ती की शुरुआत', reqCoins: 0, reqWins: 0, reward: 'फ्री!', mode: 'feed' },
-      { lv: 2, name: 'गेस चैलेंज मास्टर', reqCoins: 8, reqWins: 2, reward: '+4 🪙 बोनस', mode: 'guess' },
-      { lv: 3, name: 'अलग ढूँढो Arena', reqCoins: 14, reqWins: 4, reward: '+5 🪙 बोनस', mode: 'odd' },
-      { lv: 4, name: 'मैजिक बॉक्स मेला', reqCoins: 20, reqWins: 6, reward: '+6 🪙 बोनस', mode: 'box' },
-      { lv: 5, name: 'बॉस बर्गर टावर', reqCoins: 28, reqWins: 8, reward: '+8 🪙 बोनस', mode: 'boss' },
-      { lv: 6, name: 'मेमोरी चैंपियन', reqCoins: 36, reqWins: 10, reward: '+10 🪙 बोनस', mode: 'memory' },
-      { lv: 7, name: 'सुपरहीरो शो', reqCoins: 45, reqWins: 14, reward: '👑 किंग बैज!', mode: 'feed' }
+    const VEHICLES = [
+      { id: 'cycle', name: 'साइकिल', emoji: '🚲', speed: 4.5, price: 0 },
+      { id: 'scooty', name: 'स्कूटी', emoji: '🛵', speed: 5.5, price: 8 },
+      { id: 'bike', name: 'सुपर बाइक', emoji: '🏍️', speed: 6.8, price: 12 },
+      { id: 'car', name: 'लाल कार', emoji: '🚗', speed: 7.5, price: 16 },
+      { id: 'tractor', name: 'ट्रैक्टर', emoji: '🚜', speed: 6.0, price: 18 },
+      { id: 'rocket', name: 'रॉकेट जेट', emoji: '🚀', speed: 9.2, price: 28 }
     ];
 
+    const YUMMY_ITEMS = [
+      { id: 'icecream', hi: 'आइसक्रीम', en: 'ice cream', emoji: '🍦', type: 'eat', fill: 1.0, hint: 'ठंडी-ठंडी और मीठी, गर्मी में खाते हैं!' },
+      { id: 'chocolate', hi: 'चॉकलेट', en: 'chocolate', emoji: '🍫', type: 'eat', fill: 1.2, hint: 'भूरी और मीठी, बच्चों की सबसे फ़ेवरेट!' },
+      { id: 'cake', hi: 'केक', en: 'cake', emoji: '🍰', type: 'eat', fill: 1.3, hint: 'बर्थडे पर काटते हैं!' },
+      { id: 'donut', hi: 'डोनट', en: 'donut', emoji: '🍩', type: 'eat', fill: 1.1, hint: 'गोल होता है और बीच में छेद!' },
+      { id: 'mango', hi: 'आम', en: 'mango', emoji: '🥭', type: 'eat', fill: 1.0, hint: 'फलों का राजा, पीला और मीठा!' },
+      { id: 'apple', hi: 'सेब', en: 'apple', emoji: '🍎', type: 'eat', fill: 0.9, hint: 'लाल रंग का मीठा फल!' },
+      { id: 'banana', hi: 'केला', en: 'banana', emoji: '🍌', type: 'eat', fill: 0.9, hint: 'पीले छिलके वाला लंबा फल!' },
+      { id: 'watermelon', hi: 'तरबूज़', en: 'watermelon', emoji: '🍉', type: 'eat', fill: 1.2, hint: 'बाहर से हरा, अंदर से लाल!' },
+      { id: 'grapes', hi: 'अंगूर', en: 'grapes', emoji: '🍇', type: 'eat', fill: 0.8, hint: 'गुच्छे में मिलते हैं छोटे दाने!' },
+      { id: 'strawberry', hi: 'स्ट्रॉबेरी', en: 'strawberry', emoji: '🍓', type: 'eat', fill: 0.8, hint: 'छोटा लाल फल छोटे दानों वाला!' },
+      { id: 'pizza', hi: 'पिज़्ज़ा', en: 'pizza', emoji: '🍕', type: 'eat', fill: 1.4, hint: 'चीज़ वाला तिकोना टुकड़ा!' },
+      { id: 'burger', hi: 'बर्गर', en: 'burger', emoji: '🍔', type: 'eat', fill: 1.5, hint: 'दो बन के बीच टिक्की!' },
+      { id: 'fries', hi: 'फ्राइज़', en: 'fries', emoji: '🍟', type: 'eat', fill: 1.0, hint: 'आलू की कुरकुरी स्टिक्स!' },
+      { id: 'noodles', hi: 'नूडल्स', en: 'noodles', emoji: '🍜', type: 'eat', fill: 1.2, hint: 'लंबी-लंबी मैगी जैसी!' },
+      { id: 'momos', hi: 'मोमो', en: 'momos', emoji: '🥟', type: 'eat', fill: 1.0, hint: 'भाप में पकी सफ़ेद पोटली!' },
+      { id: 'juice', hi: 'जूस', en: 'juice', emoji: '🧃', type: 'drink', fill: 0.9, hint: 'स्ट्रॉ से पीते हैं!' },
+      { id: 'milk', hi: 'दूध', en: 'milk', emoji: '🥛', type: 'drink', fill: 1.0, hint: 'सफ़ेद पीने वाला ताकतवर!' }
+    ];
+    const PRANK_ITEMS = [
+      { id: 'chilli', hi: 'लाल मिर्ची', en: 'HOT chilli', emoji: '🌶️', prank: 'spicy' },
+      { id: 'lemon', hi: 'खट्टा नींबू', en: 'sour lemon', emoji: '🍋', prank: 'sour' },
+      { id: 'onion', hi: 'कच्चा प्याज़', en: 'onion', emoji: '🧅', prank: 'yuck' }
+    ];
+
+    // COMPLETE KIDS LEARNING DATA (Full Swar, Full Vyanjan, Full A-Z, Full 1-20, 12 Colors, Animals!)
     const LEARN_DATA = {
-      hindi: [
-        { b: 'अ', t: 'अ से अनार 🍎' }, { b: 'आ', t: 'आ से आम 🥭' }, { b: 'इ', t: 'इ से इमली' },
-        { b: 'ई', t: 'ई से ईख' }, { b: 'उ', t: 'उ से उल्लू 🦉' }, { b: 'ऊ', t: 'ऊ से ऊन' },
-        { b: 'क', t: 'क से कबूतर 🕊️' }, { b: 'ख', t: 'ख से खरगोश 🐰' }, { b: 'ग', t: 'ग से गमला' },
-        { b: 'घ', t: 'घ से घर 🏠' }, { b: 'च', t: 'च से चम्मच' }, { b: 'म', t: 'म से मछली 🐟' }
-      ],
+      swar: [
+        ['अ','अनार'],['आ','आम'],['इ','इमली'],['ई','ईख'],['उ','उल्लू'],['ऊ','ऊन'],
+        ['ऋ','ऋषि'],['ए','एड़ी'],['ऐ','ऐनक'],['ओ','ओखली'],['औ','औरत'],['अं','अंगूर'],['अः','अः']
+      ].map(([b,t])=>({b,t:`${b} से ${t}`})),
+      vyanjan: [
+        ['क','कबूतर'],['ख','खरगोश'],['ग','गमला'],['घ','घर'],['ङ','ङ'],['च','चम्मच'],['छ','छाता'],
+        ['ज','जहाज़'],['झ','झंडा'],['ञ','ञ'],['ट','टमाटर'],['ठ','ठठेरा'],['ड','डमरू'],['ढ','ढोलक'],
+        ['ण','ण'],['त','तरबूज़'],['थ','थर्मस'],['द','दवात'],['ध','धनुष'],['न','नल'],['प','पतंग'],
+        ['फ','फल'],['ब','बकरी'],['भ','भालू'],['म','मछली'],['य','यज्ञ'],['र','रथ'],['ल','लट्टू'],
+        ['व','वक'],['श','शलजम'],['ष','षटकोण'],['स','सेब'],['ह','हाथी'],['क्ष','क्षत्रिय'],['त्र','त्रिशूल'],['ज्ञ','ज्ञानी']
+      ].map(([b,t])=>({b,t:`${b} से ${t}`})),
       abcd: [
-        { b: 'A', t: 'A for Apple 🍎' }, { b: 'B', t: 'B for Ball ⚽' }, { b: 'C', t: 'C for Cat 🐱' },
-        { b: 'D', t: 'D for Dog 🐶' }, { b: 'E', t: 'E for Elephant 🐘' }, { b: 'F', t: 'F for Fish 🐟' },
-        { b: 'G', t: 'G for Grapes 🍇' }, { b: 'H', t: 'H for Hat 🎩' }, { b: 'I', t: 'I for Ice Cream 🍦' },
-        { b: 'J', t: 'J for Juice 🧃' }, { b: 'K', t: 'K for Kite 🪁' }, { b: 'L', t: 'L for Lion 🦁' }
-      ],
+        ['A','Apple 🍎'],['B','Ball ⚽'],['C','Cat 🐱'],['D','Dog 🐶'],['E','Elephant 🐘'],['F','Fish 🐟'],
+        ['G','Grapes 🍇'],['H','Hat 🎩'],['I','Ice Cream 🍦'],['J','Juice 🧃'],['K','Kite 🪁'],['L','Lion 🦁'],
+        ['M','Mango 🥭'],['N','Nest 🪹'],['O','Orange 🍊'],['P','Parrot 🦜'],['Q','Queen 👑'],['R','Rabbit 🐰'],
+        ['S','Sun ☀️'],['T','Tiger 🐯'],['U','Umbrella ☂️'],['V','Van 🚐'],['W','Watch ⌚'],['X','X-mas 🎄'],['Y','Yak 🐃'],['Z','Zebra 🦓']
+      ].map(([b,t])=>({b,t:`${b} for ${t}`})),
       nums: [
-        { b: '1', t: 'एक (One)' }, { b: '2', t: 'दो (Two)' }, { b: '3', t: 'तीन (Three)' },
-        { b: '4', t: 'चार (Four)' }, { b: '5', t: 'पाँच (Five)' }, { b: '6', t: 'छह (Six)' },
-        { b: '7', t: 'सात (Seven)' }, { b: '8', t: 'आठ (Eight)' }, { b: '9', t: 'नौ (Nine)' },
-        { b: '10', t: 'दस (Ten)' }, { b: '15', t: 'पंद्रह (15)' }, { b: '20', t: 'बीस (20)' }
-      ],
+        ['1','एक (One)'],['2','दो (Two)'],['3','तीन (Three)'],['4','चार (Four)'],['5','पाँच (Five)'],
+        ['6','छह (Six)'],['7','सात (Seven)'],['8','आठ (Eight)'],['9','नौ (Nine)'],['10','दस (Ten)'],
+        ['11','ग्यारह (Eleven)'],['12','बारह (Twelve)'],['13','तेरह (Thirteen)'],['14','चौदह (Fourteen)'],['15','पंद्रह (Fifteen)'],
+        ['16','सोलह (Sixteen)'],['17','सत्रह (Seventeen)'],['18','अठारह (Eighteen)'],['19','उन्नीस (Nineteen)'],['20','बीस (Twenty)']
+      ].map(([b,t])=>({b,t})),
       colors: [
-        { b: '🔴', t: 'लाल (Red)' }, { b: '🟡', t: 'पीला (Yellow)' }, { b: '🟢', t: 'हरा (Green)' },
-        { b: '🔵', t: 'नीला (Blue)' }, { b: '🟠', t: 'नारंगी (Orange)' }, { b: '🟣', t: 'बैंगनी (Purple)' },
-        { b: '🩷', t: 'गुलाबी (Pink)' }, { b: '⚪', t: 'सफ़ेद (White)' }, { b: '⚫', t: 'काला (Black)' }
-      ]
+        {hex:'#ef4444',t:'लाल (Red)'},{hex:'#f97316',t:'नारंगी (Orange)'},{hex:'#eab308',t:'पीला (Yellow)'},
+        {hex:'#22c55e',t:'हरा (Green)'},{hex:'#3b82f6',t:'नीला (Blue)'},{hex:'#6366f1',t:'जामुनी (Indigo)'},
+        {hex:'#a855f7',t:'बैंगनी (Purple)'},{hex:'#ec4899',t:'गुलाबी (Pink)'},{hex:'#92400e',t:'भूरा (Brown)'},
+        {hex:'#64748b',t:'स्लेटी (Grey)'},{hex:'#f8fafc',t:'सफ़ेद (White)'},{hex:'#0f172a',t:'काला (Black)'}
+      ],
+      animals: [
+        ['🦁','शेर (Lion)'],['🐯','बाघ (Tiger)'],['🐘','हाथी (Elephant)'],['🐰','खरगोश (Rabbit)'],
+        ['🐒','बंदर (Monkey)'],['🐄','गाय (Cow)'],['🐕','कुत्ता (Dog)'],['🐱','बिल्ली (Cat)'],
+        ['🐻','भालू (Bear)'],['🦒','जिराफ़ (Giraffe)'],['🦓','ज़ेबरा (Zebra)'],['🦚','मोर (Peacock)']
+      ].map(([b,t])=>({b,t}))
     };
 
-    // ======= DOM REFS =======
+    const LEVELS_DATA = [
+      { lv: 1, name: 'शेरू भाई की शुरुआत', reqCoins: 0, reqWins: 0, reward: 'फ्री!', mode: 'feed' },
+      { lv: 2, name: 'जंगल गाड़ी सवारी', reqCoins: 5, reqWins: 1, reward: '+4 🪙', mode: 'drive' },
+      { lv: 3, name: 'गेस चैलेंज (+2 🪙)', reqCoins: 10, reqWins: 3, reward: '+5 🪙', mode: 'guess' },
+      { lv: 4, name: 'अलग ढूँढो Arena', reqCoins: 16, reqWins: 5, reward: '+6 🪙', mode: 'odd' },
+      { lv: 5, name: 'मैजिक बॉक्स मेला', reqCoins: 24, reqWins: 7, reward: '+8 🪙', mode: 'box' },
+      { lv: 6, name: 'बॉस बर्गर टावर', reqCoins: 32, reqWins: 9, reward: '+10 🪙', mode: 'boss' },
+      { lv: 7, name: 'मेमोरी चैंपियन', reqCoins: 42, reqWins: 12, reward: '+12 🪙', mode: 'memory' },
+      { lv: 8, name: 'मेगा सुपरस्टार शो', reqCoins: 55, reqWins: 16, reward: '👑 किंग बैज!', mode: 'feed' }
+    ];
+
+    // DOM Refs
     const shell = document.getElementById('shell');
     const coinText = document.getElementById('coinText');
     const shopCoins = document.getElementById('shopCoins');
@@ -637,9 +607,9 @@
     const lvBadge = document.getElementById('lvBadge');
     const xpFill = document.getElementById('xpFill');
     const outfitHint = document.getElementById('outfitHint');
-    const speechBubble = document.getElementById('speechBubble');
     const hiPrompt = document.getElementById('hiPrompt');
     const enPrompt = document.getElementById('enPrompt');
+    const speechBubble = document.getElementById('speechBubble');
     const bellyFill = document.getElementById('bellyFill');
     const bellyStatus = document.getElementById('bellyStatus');
     const bossStack = document.getElementById('bossStack');
@@ -649,798 +619,399 @@
     const charSvg = document.getElementById('charSvg');
     const eatSnack = document.getElementById('eatSnack');
     const sipCup = document.getElementById('sipCup');
-    const likePop = document.getElementById('likePop');
-    const levelupPop = document.getElementById('levelupPop');
-    const levelupSub = document.getElementById('levelupSub');
     const toastMsg = document.getElementById('toastMsg');
     const timerRing = document.getElementById('timerRing');
     const timerVal = document.getElementById('timerVal');
-    const voiceoverBtn = document.getElementById('voiceoverBtn');
 
     let streak = 0, bellyLevel = 0, gameMode = 'feed', oddLevel = 1, oddIndex = 0;
     let timerEnabled = false, countdown = 10, countdownInterval = null;
-    let muted = false, autoPlay = false, voiceoverMode = false;
-    let micRaf = null, micStream = null, autoTimer = null, hungryTimer = null, busy = false;
-    let deck = [], currentTarget = YUMMY_ITEMS[0], currentOptions = [];
-    let audioCtx = null;
-    let bossOrder = [], bossProgress = 0;
-    let memCards = [], memFlipped = [], memMatches = 0;
-    let guessTarget = null, guessSolved = false;
-    let learnCat = 'hindi', shopCat = 'chars';
+    let muted = false, busy = false, deck = [], currentTarget = YUMMY_ITEMS[0], currentOptions = [];
+    let audioCtx = null, bossOrder = [], bossProgress = 0, memCards = [], memFlipped = [], memMatches = 0;
+    let guessTarget = null, guessSolved = false, learnCat = 'swar', shopCat = 'chars';
 
-    // Stars & Ambient Sparkles
-    const starsLayer = document.getElementById('starsLayer');
-    for (let i = 0; i < 24; i++) {
-      const s = document.createElement('div');
-      s.className = 'star-dot';
-      s.style.left = `${(i * 37) % 100}%`; s.style.top = `${(i * 19) % 45}%`;
-      s.style.animationDelay = `${(i % 5) * 0.4}s`;
-      starsLayer.appendChild(s);
+    function saveState() {
+      try { localStorage.setItem('chintu_v6_save', JSON.stringify(state)); } catch(e){}
+      coinText.textContent = state.coins; shopCoins.textContent = state.coins;
+      scoreText.textContent = state.score; lvBadge.textContent = `Lv.${state.level}`;
+      xpFill.style.width = `${Math.min(100, state.xp)}%`;
     }
-    const ambientLayer = document.getElementById('ambientLayer');
-    const sparkIcons = ['✨', '⭐', '🫧', '🦋', '💖'];
-    for (let i = 0; i < 7; i++) {
-      const sp = document.createElement('div');
-      sp.className = 'float-spark';
-      sp.textContent = sparkIcons[i % sparkIcons.length];
-      sp.style.left = `${(i * 14 + 5) % 95}%`;
-      sp.style.animationDuration = `${8 + (i % 5) * 2.5}s`;
-      sp.style.animationDelay = `-${i * 1.9}s`;
-      ambientLayer.appendChild(sp);
-    }
-
-    // ======= DYNAMIC SVG CHARACTER RENDERER (6 Characters + Outfits!) =======
-    function renderCharacterSvg() {
-      const ch = SHOP_CHARS.find(c => c.id === state.activeChar) || SHOP_CHARS[0];
-      outfitHint.textContent = `${ch.emoji} ${ch.name.split(' ')[0]}`;
-
-      let earsSvg = '';
-      if (ch.ears === 'bunny') {
-        earsSvg = `
-          <ellipse cx="68" cy="46" rx="20" ry="34" transform="rotate(-16 68 46)" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <ellipse cx="69" cy="48" rx="10" ry="21" transform="rotate(-16 69 48)" fill="#ffccd5"/>
-          <ellipse cx="152" cy="46" rx="20" ry="34" transform="rotate(16 152 46)" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <ellipse cx="151" cy="48" rx="10" ry="21" transform="rotate(16 151 48)" fill="#ffccd5"/>`;
-      } else if (ch.ears === 'carrot') {
-        earsSvg = `
-          <path d="M110 52 C92 18, 76 16, 86 48 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
-          <path d="M110 52 C110 10, 98 8, 102 48 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
-          <path d="M110 52 C128 18, 144 16, 134 48 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>`;
-      } else if (ch.ears === 'boy') {
-        earsSvg = `
-          <circle cx="54" cy="100" r="10" fill="${ch.fur}" stroke="${ch.stroke}" stroke-width="2"/>
-          <circle cx="166" cy="100" r="10" fill="${ch.fur}" stroke="${ch.stroke}" stroke-width="2"/>
-          <path d="M58 84 Q66 36 110 40 Q154 36 162 84 Q140 62 110 66 Q80 62 58 84 Z" fill="#1e293b"/>`;
-      } else if (ch.ears === 'bear') {
-        earsSvg = `
-          <circle cx="68" cy="56" r="19" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <circle cx="68" cy="56" r="10" fill="#fde68a"/>
-          <circle cx="152" cy="56" r="19" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <circle cx="152" cy="56" r="10" fill="#fde68a"/>`;
-      } else if (ch.ears === 'cat') {
-        earsSvg = `
-          <polygon points="62,76 70,32 102,58" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <polygon points="71,68 74,44 92,60" fill="#fda4af"/>
-          <polygon points="158,76 150,32 118,58" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <polygon points="149,68 146,44 128,60" fill="#fda4af"/>`;
-      } else if (ch.ears === 'lion') {
-        earsSvg = `
-          <circle cx="110" cy="96" r="68" fill="#92400e" stroke="#451a03" stroke-width="3"/>
-          <circle cx="64" cy="56" r="16" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>
-          <circle cx="156" cy="56" r="16" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.5"/>`;
-      }
-
-      const dressSvg = state.activeDress === 'cape'
-        ? `<path d="M70 120 Q34 162 22 204 L198 204 Q186 162 150 120 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><polygon points="110,136 114,146 125,146 116,152 119,163 110,156 101,163 104,152 95,146 106,146" fill="#fde047"/>`
-        : state.activeDress === 'vest'
-        ? `<path d="M62 132 Q110 156 158 132 L158 184 Q110 198 62 184 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5" opacity="0.92"/><circle cx="110" cy="158" r="5" fill="#fde047"/><circle cx="110" cy="176" r="5" fill="#fde047"/>`
-        : '';
-
-      const headSvg = (state.activeHead === 'crown' || streak >= 3)
-        ? `<path d="M84 52 L89 30 L101 44 L110 24 L119 44 L131 30 L136 52 Z" fill="#ffd166" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><circle cx="110" cy="23" r="4" fill="#ef233c"/>`
-        : state.activeHead === 'partyhat'
-        ? `<polygon points="84,54 110,12 136,54" fill="#8b5cf6" stroke="#4c1d95" stroke-width="2.5"/><circle cx="110" cy="12" r="6" fill="#fbbf24"/>`
-        : '';
-
-      const glassesSvg = state.activeGlasses === 'shades'
-        ? `<rect x="68" y="80" width="36" height="24" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/><rect x="116" y="80" width="36" height="24" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/><line x1="104" y1="90" x2="116" y2="90" stroke="#fbbf24" stroke-width="3.5"/>`
-        : state.activeGlasses === 'starglasses'
-        ? `<text x="86" y="102" font-size="30" text-anchor="middle">⭐</text><text x="134" y="102" font-size="30" text-anchor="middle">⭐</text>`
-        : '';
-
-      charSvg.innerHTML = `
-        <defs>
-          <radialGradient id="furGrad" cx="42%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="${ch.furLight}"/>
-            <stop offset="55%" stop-color="${ch.fur}"/>
-            <stop offset="100%" stop-color="${ch.furDark}"/>
-          </radialGradient>
-          <radialGradient id="bellyGrad" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#fff1f2"/>
-          </radialGradient>
-        </defs>
-        ${state.activeDress === 'cape' ? dressSvg : ''}
-        <ellipse id="shadowEl" cx="110" cy="206" rx="${Math.round(64 + Math.min(bellyLevel,8)*5.5)}" ry="12" fill="rgba(0,0,0,0.2)"/>
-        <ellipse cx="78" cy="190" rx="22" ry="13" fill="${ch.fur}" stroke="${ch.stroke}" stroke-width="2"/>
-        <ellipse cx="142" cy="190" rx="22" ry="13" fill="${ch.fur}" stroke="${ch.stroke}" stroke-width="2"/>
-        <g id="bellyGroup" style="transform:scale(${(1 + Math.min(bellyLevel,8)*0.068).toFixed(2)},${(1 + Math.min(bellyLevel,8)*0.052).toFixed(2)});transform-origin:110px 144px;">
-          <circle cx="110" cy="144" r="62" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="3"/>
-          <ellipse cx="110" cy="154" rx="44" ry="38" fill="url(#bellyGrad)" opacity="0.96"/>
-          ${state.activeDress === 'vest' ? dressSvg : ''}
-          <path d="M107 166 Q110 170 113 166" stroke="${ch.stroke}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </g>
-        <ellipse cx="42" cy="138" rx="14" ry="22" transform="rotate(28 42 138)" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2"/>
-        <ellipse cx="178" cy="138" rx="14" ry="22" transform="rotate(-28 178 138)" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2"/>
-        ${earsSvg}
-        ${headSvg}
-        <circle cx="110" cy="100" r="54" fill="url(#furGrad)" stroke="${ch.stroke}" stroke-width="2.8"/>
-        <path id="browL" d="M 74 75 Q 86 70 96 75" fill="none" stroke="#9f1239" stroke-width="3.2" stroke-linecap="round"/>
-        <path id="browR" d="M 124 75 Q 134 70 146 75" fill="none" stroke="#9f1239" stroke-width="3.2" stroke-linecap="round"/>
-        <g>
-          <ellipse cx="86" cy="92" rx="14" ry="16" fill="#fff" stroke="#334155" stroke-width="2.3"/>
-          <circle cx="88" cy="94" r="9" fill="#1e293b"/>
-          <circle cx="84" cy="89" r="3.6" fill="#fff"/>
-          <ellipse class="eyelid" cx="86" cy="92" rx="14.5" ry="16.5" fill="${ch.fur}"/>
-          <ellipse cx="134" cy="92" rx="14" ry="16" fill="#fff" stroke="#334155" stroke-width="2.3"/>
-          <circle cx="132" cy="94" r="9" fill="#1e293b"/>
-          <circle cx="128" cy="89" r="3.6" fill="#fff"/>
-          <ellipse class="eyelid" cx="134" cy="92" rx="14.5" ry="16.5" fill="${ch.fur}"/>
-        </g>
-        ${glassesSvg}
-        <g class="tears">
-          <ellipse class="tear-drop" cx="82" cy="112" rx="5" ry="8" fill="#38bdf8"/>
-          <ellipse class="tear-drop" cx="138" cy="112" rx="5" ry="8" fill="#38bdf8" style="animation-delay:.3s"/>
-        </g>
-        <ellipse cx="68" cy="108" rx="10" ry="6" fill="#ff4d6d" opacity="0.38"/>
-        <ellipse cx="152" cy="108" rx="10" ry="6" fill="#ff4d6d" opacity="0.38"/>
-        <ellipse cx="110" cy="104" rx="6.5" ry="4.5" fill="#9f1239"/>
-        <path id="mouthPath" d="M 97 116 Q 110 129 123 116" fill="none" stroke="#9f1239" stroke-width="4" stroke-linecap="round"/>
-        <ellipse id="mouthOpen" cx="110" cy="121" rx="14" ry="10" fill="#be123c" opacity="0"/>
-        <path id="tongue" d="M 102 126 Q 110 133 118 126" fill="#fda4af" opacity="0"/>
-      `;
-    }
-
-    function applyWorld() {
-      shell.classList.remove('world-rainbow', 'world-night', 'world-candy');
-      const w = SHOP_WORLDS.find(x => x.id === state.activeWorld);
-      if (w && w.cls) shell.classList.add(w.cls);
-    }
-
-    // ======= AUDIO & SPEECH =======
-    function ensureAudio() {
-      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    }
-    function playTone(freq, dur, type = 'sine', vol = 0.13, slideTo = null) {
+    function showToast(t) { toastMsg.textContent = t; toastMsg.classList.add('show'); setTimeout(() => toastMsg.classList.remove('show'), 1800); }
+    function ensureAudio() { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }
+    function playTone(f, d, type='sine', v=0.12, s=null) {
       if (muted || !audioCtx) return;
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
-      g.gain.setValueAtTime(vol, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + dur);
+      o.type = type; o.frequency.setValueAtTime(f, audioCtx.currentTime);
+      if (s) o.frequency.exponentialRampToValueAtTime(s, audioCtx.currentTime + d);
+      g.gain.setValueAtTime(v, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d);
     }
-    function playChompSound() { [0, 200, 400].forEach(d => setTimeout(() => playTone(220, 0.09, 'sawtooth', 0.08, 120), d)); }
-    function playSipSound() { playTone(320,0.13,'sine',0.13,640); setTimeout(()=>playTone(520,0.16,'triangle',0.14,860),280); }
-    function playBurpSound() { playTone(155,0.42,'sawtooth',0.13,68); setTimeout(()=>playTone(480,0.16,'triangle',0.12,760),380); }
-    function playSpicyAlarm() { [0,140,280,420].forEach((d,i)=>setTimeout(()=>playTone(i%2?780:520,0.12,'sawtooth',0.14,960),d)); }
-    function playCrySound() { playTone(540,0.22,'sine',0.11,340); setTimeout(()=>playTone(490,0.22,'sine',0.11,300),260); }
-    function playDrumroll() { [0,90,180,270,360,440].forEach((d,i)=>setTimeout(()=>playTone(180 + i*28, 0.07, 'triangle', 0.1), d)); }
-    function playCoinSound() { playTone(987, 0.09, 'sine', 0.14); setTimeout(() => playTone(1318, 0.16, 'triangle', 0.15), 90); }
-    function playLevelUp() { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.2,'triangle',0.15), i*100)); }
-
-    function setMouth(mState, scaleY = 1) {
-      const mp = document.getElementById('mouthPath');
-      const mo = document.getElementById('mouthOpen');
-      const tg = document.getElementById('tongue');
-      if (!mp || !mo || !tg) return;
-      if (mState === 'open') { mp.style.opacity='0'; mo.style.opacity='1'; mo.setAttribute('ry', String(Math.round(7+7*Math.min(scaleY,1.3)))); tg.style.opacity='1'; }
-      else if (mState === 'sad') { mp.setAttribute('d','M 96 126 Q 110 112 124 126'); mp.style.opacity='1'; mo.style.opacity='0'; tg.style.opacity='0'; }
-      else { mp.setAttribute('d','M 97 116 Q 110 129 123 116'); mp.style.opacity='1'; mo.style.opacity='0'; tg.style.opacity='0'; }
-    }
-    function setBrows(mood = 'happy') {
-      const bl = document.getElementById('browL'), br = document.getElementById('browR');
-      if (!bl || !br) return;
-      if (mood === 'angry') { bl.setAttribute('d','M 72 72 L 96 79'); br.setAttribute('d','M 148 72 L 124 79'); }
-      else if (mood === 'sad') { bl.setAttribute('d','M 72 79 L 96 72'); br.setAttribute('d','M 148 79 L 124 72'); }
-      else if (mood === 'wow') { bl.setAttribute('d','M 74 68 Q 86 60 96 68'); br.setAttribute('d','M 124 68 Q 134 60 146 68'); }
-      else { bl.setAttribute('d','M 74 75 Q 86 70 96 75'); br.setAttribute('d','M 124 75 Q 134 70 146 75'); }
-    }
-
-    function showToast(txt) {
-      toastMsg.textContent = txt;
-      toastMsg.classList.add('show');
-      setTimeout(() => toastMsg.classList.remove('show'), 1800);
-    }
-    function addReward(coinsAmt, xpAmt, winInc = 1) {
-      state.coins += coinsAmt;
-      state.xp += xpAmt;
-      state.wins += winInc;
-      if (coinsAmt > 0) { playCoinSound(); showToast(`+${coinsAmt} कॉइन 🪙 मिले!`); }
-      if (state.xp >= 100) {
-        state.xp -= 100;
-        state.level++;
-        state.coins += 5;
-        playLevelUp();
-        levelupSub.textContent = `🪙 +5 बोनस कॉइन! अब लेवल ${state.level}!`;
-        levelupPop.classList.add('show');
-        if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 90, origin: { y: 0.4 } });
-        setTimeout(() => levelupPop.classList.remove('show'), 2200);
-      }
-      saveState();
-    }
-
-    function say(hi, en = '', moodClass = '') {
-      hiPrompt.textContent = hi;
-      if (en) enPrompt.textContent = en;
-      speechBubble.className = `speech-bubble${moodClass ? ' ' + moodClass : ''}`;
-      if (muted || voiceoverMode) return;
-      if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
-        try { window.AndroidTTS.speak(hi); return; } catch (e) {}
-      }
+    function say(hi, en='', mood='', pitch=1.24, rate=0.94) {
+      hiPrompt.textContent = hi; if (en) enPrompt.textContent = en;
+      speechBubble.className = `speech-bubble${mood ? ' '+mood : ''}`;
+      if (muted) return;
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') { try { window.AndroidTTS.speak(hi); return; } catch(e){} }
       if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(hi);
-        u.lang = 'hi-IN'; u.rate = 0.92; u.pitch = 1.24;
-        const hiVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
-        if (hiVoice) u.voice = hiVoice;
-        u.onstart = () => { if (!busy) setMouth('open', 0.75); };
-        u.onend = () => { if (!busy) setMouth('idle'); };
+        u.lang = 'hi-IN'; u.rate = rate; u.pitch = pitch;
+        const hv = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
+        if (hv) u.voice = hv;
         window.speechSynthesis.speak(u);
-      } catch (e) {}
+      } catch(e){}
     }
-    window.onChintuSpeakStart = () => { if (!busy) setMouth('open', 0.85); };
-    window.onChintuSpeakEnd = () => { if (!busy) setMouth('idle'); };
-    window.onChintuUpdateMsg = (m) => { hiPrompt.textContent = m; };
-
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
-    }
-    function drawNextTarget() {
-      if (deck.length === 0) deck = shuffle(YUMMY_ITEMS);
-      return deck.pop();
+    function addReward(coins, xp, wins=1) {
+      state.coins += coins; state.xp += xp; state.wins += wins;
+      if (coins > 0) { playTone(987, 0.08); setTimeout(()=>playTone(1318,0.14,'triangle'),80); showToast(`+${coins} कॉइन 🪙`); }
+      if (state.xp >= 100) { state.xp -= 100; state.level++; state.coins += 5; showToast(`🎉 लेवल ${state.level}! +5 कॉइन!`); if (typeof confetti==='function') confetti({particleCount:75,spread:85}); }
+      saveState();
     }
 
-    function updateBellyVisual() {
-      const c = Math.min(bellyLevel, 8);
-      const bg = document.getElementById('bellyGroup');
-      if (bg) bg.style.transform = `scale(${(1 + c * 0.068).toFixed(2)}, ${(1 + c * 0.052).toFixed(2)})`;
-      bellyFill.style.width = `${Math.max(8, Math.round((c / 8) * 100))}%`;
-      bellyStatus.textContent = c === 0 ? 'खाली' : c < 3 ? 'हल्का' : c < 6 ? 'मस्त' : 'गुब्बारा!🤣';
-      renderCharacterSvg();
+    // Dynamic 8-Character SVG Renderer + 10 Outfits!
+    function renderCharacterSvg() {
+      const ch = SHOP_CHARS.find(c => c.id === state.activeChar) || SHOP_CHARS[0];
+      outfitHint.textContent = `${ch.emoji} ${ch.name}`;
+      let ears = '';
+      if (ch.type === 'lion') ears = `<circle cx="110" cy="96" r="70" fill="#92400e" stroke="#451a03" stroke-width="3"/><circle cx="62" cy="54" r="16" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.5"/><circle cx="158" cy="54" r="16" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.5"/>`;
+      else if (ch.type === 'bunny') ears = `<ellipse cx="68" cy="46" rx="20" ry="34" transform="rotate(-16 68 46)" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.5"/><ellipse cx="152" cy="46" rx="20" ry="34" transform="rotate(16 152 46)" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.5"/>`;
+      else if (ch.type === 'robo') ears = `<line x1="110" y1="48" x2="110" y2="20" stroke="#0369a1" stroke-width="4"/><circle cx="110" cy="18" r="8" fill="#ef4444"/><rect x="44" y="84" width="14" height="32" rx="6" fill="#0284c7"/><rect x="162" y="84" width="14" height="32" rx="6" fill="#0284c7"/>`;
+      else if (ch.type === 'carrot') ears = `<path d="M110 52 C92 16,74 16,86 48 Z" fill="#16a34a"/><path d="M110 52 C110 8,98 8,102 48 Z" fill="#22c55e"/><path d="M110 52 C128 16,146 16,134 48 Z" fill="#16a34a"/>`;
+      else if (ch.type === 'boy') ears = `<path d="M58 84 Q66 34 110 38 Q154 34 162 84 Q140 62 110 66 Q80 62 58 84 Z" fill="#1e293b"/>`;
+      else if (ch.type === 'panda') ears = `<circle cx="68" cy="56" r="19" fill="#0f172a"/><circle cx="152" cy="56" r="19" fill="#0f172a"/>`;
+      else if (ch.type === 'tiger') ears = `<polygon points="62,74 68,34 100,56" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/><polygon points="158,74 152,34 120,56" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/>`;
+      else ears = `<circle cx="68" cy="56" r="19" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.5"/><circle cx="152" cy="56" r="19" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.5"/>`;
+
+      const dress = state.activeDress === 'cape' ? `<path d="M70 120 Q34 162 22 204 L198 204 Q186 162 150 120 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>`
+        : state.activeDress === 'vest' ? `<path d="M62 132 Q110 156 158 132 L158 184 Q110 198 62 184 Z" fill="#2563eb" opacity="0.92"/>`
+        : state.activeDress === 'tie' ? `<polygon points="103,128 117,128 114,168 110,178 106,168" fill="#ef4444"/>` : '';
+
+      const head = state.activeHead === 'crown' ? `<path d="M84 52 L89 28 L101 44 L110 22 L119 44 L131 28 L136 52 Z" fill="#ffd166" stroke="#b45309" stroke-width="2.5"/>`
+        : state.activeHead === 'cap' ? `<path d="M64 62 Q110 22 156 62 Z" fill="#2563eb"/><rect x="112" y="54" width="52" height="10" rx="5" fill="#1d4ed8"/>`
+        : state.activeHead === 'partyhat' ? `<polygon points="84,54 110,12 136,54" fill="#a855f7"/><circle cx="110" cy="12" r="6" fill="#fbbf24"/>`
+        : state.activeHead === 'wizard' ? `<polygon points="72,56 110,6 148,56" fill="#312e81"/><ellipse cx="110" cy="56" rx="46" ry="8" fill="#4f46e5"/>` : '';
+
+      const glasses = state.activeGlasses === 'shades' ? `<rect x="68" y="80" width="36" height="24" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/><rect x="116" y="80" width="36" height="24" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/><line x1="104" y1="90" x2="116" y2="90" stroke="#fbbf24" stroke-width="3.5"/>`
+        : state.activeGlasses === 'stars' ? `<text x="86" y="102" font-size="30" text-anchor="middle">⭐</text><text x="134" y="102" font-size="30" text-anchor="middle">⭐</text>`
+        : state.activeGlasses === 'hearts' ? `<text x="86" y="102" font-size="28" text-anchor="middle">❤️</text><text x="134" y="102" font-size="28" text-anchor="middle">❤️</text>` : '';
+
+      const bs = (1 + Math.min(bellyLevel,8)*0.065).toFixed(2);
+      charSvg.innerHTML = `<defs><radialGradient id="fg" cx="42%" cy="32%" r="68%"><stop offset="0%" stop-color="${ch.light}"/><stop offset="55%" stop-color="${ch.fur}"/><stop offset="100%" stop-color="${ch.dark}"/></radialGradient></defs>
+        ${state.activeDress === 'cape' ? dress : ''}
+        <ellipse cx="110" cy="206" rx="64" ry="12" fill="rgba(0,0,0,0.2)"/>
+        <ellipse cx="78" cy="190" rx="22" ry="13" fill="${ch.fur}" stroke="${ch.stroke}" stroke-width="2"/>
+        <ellipse cx="142" cy="190" rx="22" ry="13" fill="${ch.fur}" stroke="${ch.stroke}" stroke-width="2"/>
+        <g style="transform:scale(${bs},${bs});transform-origin:110px 144px;"><circle cx="110" cy="144" r="62" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="3"/><ellipse cx="110" cy="154" rx="42" ry="36" fill="#fff" opacity="0.94"/>${state.activeDress!=='cape'?dress:''}</g>
+        <ellipse cx="42" cy="138" rx="14" ry="22" transform="rotate(28 42 138)" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2"/>
+        <ellipse cx="178" cy="138" rx="14" ry="22" transform="rotate(-28 178 138)" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2"/>
+        ${ears}${head}
+        <circle cx="110" cy="100" r="54" fill="url(#fg)" stroke="${ch.stroke}" stroke-width="2.8"/>
+        ${ch.type==='panda'?`<ellipse cx="86" cy="92" rx="16" ry="18" fill="#0f172a"/><ellipse cx="134" cy="92" rx="16" ry="18" fill="#0f172a"/>`:''}
+        <ellipse cx="86" cy="92" rx="13" ry="15" fill="#fff" stroke="#334155" stroke-width="2"/>
+        <circle cx="88" cy="94" r="8" fill="#1e293b"/><circle cx="85" cy="90" r="3" fill="#fff"/>
+        <ellipse cx="134" cy="92" rx="13" ry="15" fill="#fff" stroke="#334155" stroke-width="2"/>
+        <circle cx="132" cy="94" r="8" fill="#1e293b"/><circle cx="129" cy="90" r="3" fill="#fff"/>
+        ${glasses}
+        <ellipse cx="110" cy="105" rx="6.5" ry="4.5" fill="${ch.type==='robo'?'#ef4444':'#9f1239'}"/>
+        <path d="M 96 116 Q 110 130 124 116" fill="none" stroke="#9f1239" stroke-width="4" stroke-linecap="round"/>
+        <g class="tears"><ellipse cx="82" cy="112" rx="5" ry="8" fill="#38bdf8"/><ellipse cx="138" cy="112" rx="5" ry="8" fill="#38bdf8"/></g>`;
     }
 
-    function stopCountdown() { clearInterval(countdownInterval); timerRing.classList.remove('urgent'); }
-    function startCountdown() {
-      stopCountdown();
-      if (!timerEnabled) { timerRing.classList.remove('show'); return; }
-      countdown = 10; timerVal.textContent = countdown; timerRing.classList.add('show');
-      countdownInterval = setInterval(() => {
-        if (busy) return;
-        countdown--; timerVal.textContent = Math.max(0, countdown);
-        if (countdown <= 3 && countdown > 0) { timerRing.classList.add('urgent'); playTone(880, 0.06, 'square', 0.09); }
-        if (countdown <= 0) { stopCountdown(); if (gameMode === 'feed') triggerCryHungry(); }
-      }, 1000);
+    function applyWorld() {
+      shell.classList.remove('world-rainbow', 'world-night', 'world-candy', 'world-jungle');
+      const w = SHOP_WORLDS.find(x => x.id === state.activeWorld);
+      if (w && w.cls) shell.classList.add(w.cls);
     }
+
+    // Body Zone Reactions (Talking Tom style!)
+    document.getElementById('tzHead').addEventListener('click', () => { ensureAudio(); chintuBox.className='chintu-box happy'; playTone(720,0.12,'sine',0.13,980); say('हीही! सिर पर गुदगुदी लग रही है दोस्त!'); setTimeout(()=>chintuBox.className='chintu-box',900); });
+    document.getElementById('tzBelly').addEventListener('click', () => { ensureAudio(); chintuBox.className='chintu-box burping'; playTone(260,0.16,'sawtooth',0.1,420); say('ओहो! मेरे पेट पर मत गुदगुदी करो, हाहाहा!'); setTimeout(()=>chintuBox.className='chintu-box',900); });
+    document.getElementById('tzFeet').addEventListener('click', () => { ensureAudio(); chintuBox.className='chintu-box ouch'; playTone(480,0.18,'square',0.1,260); say('आउच! आउ! मेरे पैर में लग गया बच्चा!'); setTimeout(()=>chintuBox.className='chintu-box',1000); });
+
+    // Talking Tom Style Repeat My Voice (SpeechRecognition hi-IN!)
+    document.getElementById('repeatBtn').addEventListener('click', () => {
+      ensureAudio();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { say('बोलकर दोहराने के लिए Google Chrome या माइक परमिशन ऑन करें!'); showToast('SpeechRecognition उपलब्ध नहीं है'); return; }
+      try {
+        const rec = new SR(); rec.lang = 'hi-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+        showToast('🎙️ अब बोलो... मैं दोहराऊँगा!');
+        rec.onresult = (ev) => {
+          const heard = ev.results[0][0].transcript;
+          chintuBox.className = 'chintu-box happy';
+          say(heard, `Repeating: ${heard}`, '', 1.5, 1.08);
+          setTimeout(()=>chintuBox.className='chintu-box',1400);
+        };
+        rec.onerror = () => showToast('फिर से कोशिश करें!');
+        rec.start();
+      } catch(e) { showToast('माइक की अनुमति दें!'); }
+    });
 
     // ======= PLAY TAB MODES =======
-    function startNewRound(first = false) {
-      busy = false; clearTimeout(hungryTimer); stopCountdown();
-      chintuBox.className = 'chintu-box';
-      bossStack.classList.remove('show');
-      setBrows('happy'); setMouth('idle');
-      tray.className = 'tray';
-
-      if (gameMode === 'odd') { startOddOneRound(); return; }
-      if (gameMode === 'box') { startMagicBoxRound(); return; }
-      if (gameMode === 'boss') { startBossBurgerRound(); return; }
-      if (gameMode === 'memory') { startMemoryRound(); return; }
-
-      currentTarget = first ? YUMMY_ITEMS[0] : drawNextTarget();
-      const prankItem = PRANK_ITEMS[Math.floor(Math.random() * PRANK_ITEMS.length)];
-      const others = shuffle(YUMMY_ITEMS.filter(x => x.id !== currentTarget.id)).slice(0, 2);
-      currentOptions = shuffle([currentTarget, prankItem, ...others]);
-
-      const ask = currentTarget.type === 'drink'
-        ? `बच्चों! मुझे प्यास लगी है, मुझे ${currentTarget.hi} पिलाओगे?`
-        : `बच्चों! मुझे बहुत भूख लगी है, मुझे ${currentTarget.hi} खाना है!`;
-      say(ask, `My friend, I want ${currentTarget.en}!`);
-      pollBanner.textContent = `👆 कौन सा नंबर ${currentTarget.hi} है? 1 • 2 • 3 • 4`;
-
+    function shuffle(a) { const x = a.slice(); for (let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
+    function drawTarget() { if (!deck.length) deck = shuffle(YUMMY_ITEMS); return deck.pop(); }
+    function updateBelly() {
+      const c = Math.min(bellyLevel, 8);
+      bellyFill.style.width = `${Math.max(8, Math.round(c/8*100))}%`;
+      bellyStatus.textContent = c<3?'हल्का':c<6?'मस्त':'गुब्बारा!🤣';
+      renderCharacterSvg();
+    }
+    function startNewRound(first=false) {
+      busy = false; clearInterval(countdownInterval); bossStack.classList.remove('show');
+      chintuBox.className = 'chintu-box'; tray.className = 'tray';
+      if (gameMode === 'odd') { startOdd(); return; }
+      if (gameMode === 'box') { startBox(); return; }
+      if (gameMode === 'boss') { startBoss(); return; }
+      if (gameMode === 'memory') { startMemory(); return; }
+      currentTarget = first ? YUMMY_ITEMS[0] : drawTarget();
+      const prank = PRANK_ITEMS[Math.floor(Math.random()*PRANK_ITEMS.length)];
+      currentOptions = shuffle([currentTarget, prank, ...shuffle(YUMMY_ITEMS.filter(x=>x.id!==currentTarget.id)).slice(0,2)]);
+      say(`बच्चों! मुझे ${currentTarget.hi} ${currentTarget.type==='drink'?'पीना':'खाना'} है!`, `Tap ${currentTarget.en}!`);
+      pollBanner.textContent = `👆 ${currentTarget.hi} कौन सा नंबर? 1 • 2 • 3 • 4`;
       tray.innerHTML = '';
-      currentOptions.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.className = `plate${item.prank ? ' prank-card' : ''}`;
-        btn.dataset.id = item.id;
-        btn.innerHTML = `<span class="plate-num">${idx + 1}</span><div class="plate-emoji">${item.emoji}</div><div class="plate-hi">${item.hi}</div><div class="plate-en">${item.en}</div>`;
-        btn.addEventListener('click', () => handlePick(item, btn));
-        tray.appendChild(btn);
-      });
-      startCountdown();
-      if (!timerEnabled) hungryTimer = setTimeout(() => { if (!busy && !autoPlay && gameMode === 'feed') triggerCryHungry(); }, 10000);
-      if (autoPlay) scheduleAutoPick();
-    }
-
-    function handlePick(item, btnEl) {
-      ensureAudio(); if (busy) return;
-      clearTimeout(autoTimer); clearTimeout(hungryTimer); stopCountdown();
-      if (item.prank) {
-        busy = true; streak = 0; renderCharacterSvg();
-        flyItem(item, btnEl);
-        if (item.prank === 'spicy') { playSpicyAlarm(); setBrows('angry'); setMouth('open', 1.25); chintuBox.className = 'chintu-box spicy'; say(`आह्ह! ${item.hi} से कान से धुआँ निकल गया! जल्दी ${currentTarget.hi} दो!`, 'SO HOT!', 'spicy-alert'); }
-        else if (item.prank === 'sour') { playCrySound(); setBrows('sad'); setMouth('sad'); chintuBox.className = 'chintu-box sour'; say(`उफ्फ़! बहुत ${item.hi}! मुझे ${currentTarget.hi} चाहिए!`, 'Too sour!', 'sour-alert'); }
-        else { playTone(190, 0.25, 'sawtooth', 0.11, 110); setBrows('sad'); setMouth('sad'); chintuBox.className = 'chintu-box yuck'; say(`छी छी! मुझे ${item.hi} नहीं, ${currentTarget.hi} दो!`, 'Yuck!', 'yuck-alert'); }
-        document.querySelectorAll('.plate').forEach(el => { if (el.dataset.id === currentTarget.id) el.classList.add('hint'); });
-        setTimeout(() => { busy = false; chintuBox.className = 'chintu-box'; setBrows('happy'); setMouth('idle'); }, 3200);
-        return;
-      }
-      if (item.id === currentTarget.id) {
-        busy = true; state.score++; streak++;
-        bellyLevel = Math.min(8, bellyLevel + item.fill);
-        flyItem(item, btnEl);
-        if (item.type === 'drink') { sipCup.textContent = item.emoji; chintuBox.className = 'chintu-box drinking'; playSipSound(); say(`गट गट! थैंक यू दोस्त! ${item.hi} पीकर मज़ा आ गया! (+2 🪙)`, 'Yummy drink!'); }
-        else { eatSnack.textContent = item.emoji; chintuBox.className = 'chintu-box eating'; playChompSound(); say(`अम अम अम! वाह ${item.hi}! (+2 🪙)`, 'Nom nom nom!'); }
-        addReward(2, 25, 1);
-        setTimeout(() => updateBellyVisual(), 340);
-        if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 70, origin: { y: 0.45 } });
-        if (bellyLevel >= 8) setTimeout(() => triggerBurpReset(), 2200);
-        else setTimeout(() => startNewRound(false), 2600);
-        return;
-      }
-      streak = 0; playTone(300, 0.14, 'sine', 0.11, 220); setBrows('sad'); chintuBox.className = 'chintu-box yuck';
-      say(`अरे बच्चा सॉरी! यह तो ${item.hi} है — मुझे ${currentTarget.hi} चाहिए!`, `Oops! I want ${currentTarget.en}!`);
-      document.querySelectorAll('.plate').forEach(el => { if (el.dataset.id === currentTarget.id) el.classList.add('hint'); });
-      setTimeout(() => { chintuBox.className = 'chintu-box'; setBrows('happy'); }, 900);
-    }
-
-    // Odd One Out
-    function startOddOneRound() {
-      const base = drawNextTarget();
-      const odd = shuffle([...YUMMY_ITEMS, ...PRANK_ITEMS].filter(x => x.id !== base.id))[0];
-      oddIndex = Math.floor(Math.random() * 4);
-      currentOptions = [base, base, base, base]; currentOptions[oddIndex] = odd; currentTarget = odd;
-      setBrows('wow');
-      say(`लेवल ${oddLevel}! इन चारों में से अलग वाला नंबर कौन सा है?`, `Find the ODD one out!`);
-      pollBanner.textContent = `🤔 अलग वाला बताओ! 1 • 2 • 3 • 4 (Lv.${oddLevel})`;
-      tray.innerHTML = '';
-      currentOptions.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'plate';
-        btn.innerHTML = `<span class="plate-num">${idx + 1}</span><div class="plate-emoji">${item.emoji}</div><div class="plate-hi">${item.hi}</div><div class="plate-en">${item.en}</div>`;
-        btn.addEventListener('click', () => {
-          ensureAudio(); if (busy) return;
-          if (idx === oddIndex) {
-            busy = true; state.score++; streak++; oddLevel++;
-            chintuBox.className = 'chintu-box happy';
-            say(`शाबाश! नंबर ${idx + 1} अलग था! (+3 🪙)`, 'Correct!');
-            addReward(3, 30, 1);
-            if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 75, origin: { y: 0.45 } });
-            setTimeout(() => startNewRound(false), 2200);
-          } else {
-            streak = 0; playTone(260, 0.16, 'sawtooth', 0.1, 160);
-            say('अरे नहीं बच्चा! अलग वाला ढूँढो!', 'Try again!');
-          }
-        });
-        tray.appendChild(btn);
-      });
-    }
-
-    // Mystery Gift Box
-    function startMagicBoxRound() {
-      tray.className = 'tray cols-3';
-      setBrows('wow');
-      say('3 जादुई बॉक्स हैं! कौन सा खोलें — 1, 2 या 3?', 'Pick a Mystery Box!', 'magic-alert');
-      pollBanner.textContent = '🎁 लकी बॉक्स चुनो! 1 • 2 • 3';
-      tray.innerHTML = '';
-      for (let i = 0; i < 3; i++) {
-        const btn = document.createElement('button');
-        btn.className = 'plate magic-box';
-        btn.innerHTML = `<span class="plate-num">${i + 1}</span><div class="plate-emoji">🎁</div><div class="plate-hi">बॉक्स ${i + 1}</div><div class="plate-en">TAP!</div>`;
-        btn.addEventListener('click', () => {
-          ensureAudio(); if (busy) return;
-          busy = true; playDrumroll(); chintuBox.className = 'chintu-box suspense';
-          say(`बॉक्स ${i + 1} खुल रहा है...`, 'Opening...', 'magic-alert');
-          const p = BOX_SURPRISES[Math.floor(Math.random() * BOX_SURPRISES.length)];
-          setTimeout(() => {
-            btn.classList.add('opened');
-            btn.querySelector('.plate-emoji').textContent = p.emoji;
-            btn.querySelector('.plate-hi').textContent = p.hi;
-            btn.querySelector('.plate-en').textContent = `+${p.coins} 🪙`;
-            if (p.kind === 'prank') { playSpicyAlarm(); chintuBox.className = 'chintu-box spicy'; say(p.msg, p.en, 'spicy-alert'); }
-            else { chintuBox.className = 'chintu-box happy'; say(p.msg, p.en, 'magic-alert'); if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 80, origin: { y: 0.45 } }); }
-            state.score++; addReward(p.coins, p.xp, 1);
-            setTimeout(() => startNewRound(false), 2900);
-          }, 900);
-        });
-        tray.appendChild(btn);
-      }
-    }
-
-    // Mega Boss Burger Challenge (Stack 3 ordered yummy items!)
-    function startBossBurgerRound() {
-      bossOrder = shuffle(YUMMY_ITEMS.filter(x => x.type === 'eat')).slice(0, 3);
-      bossProgress = 0;
-      const prank = PRANK_ITEMS[0];
-      currentOptions = shuffle([...bossOrder, prank]);
-      bossStack.classList.add('show');
-      updateBossStackUI();
-      say(`बॉस बर्गर चैलेंज! पहले ${bossOrder[0].hi}, फिर ${bossOrder[1].hi}, फिर ${bossOrder[2].hi} दो!`, 'Mega Boss Order!');
-      pollBanner.textContent = `🍔 बॉस ऑर्डर: ${bossOrder.map(x => x.emoji).join(' → ')}`;
-      tray.innerHTML = '';
-      currentOptions.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.className = `plate${item.prank ? ' prank-card' : ''}`;
-        btn.innerHTML = `<span class="plate-num">${idx + 1}</span><div class="plate-emoji">${item.emoji}</div><div class="plate-hi">${item.hi}</div><div class="plate-en">${item.en}</div>`;
-        btn.addEventListener('click', () => {
-          ensureAudio(); if (busy) return;
-          if (item.prank) { playSpicyAlarm(); chintuBox.className = 'chintu-box spicy'; say('आह्ह! बॉस बर्गर में मिर्ची नहीं!', 'No chilli!', 'spicy-alert'); setTimeout(() => { chintuBox.className = 'chintu-box'; }, 1200); return; }
-          if (item.id === bossOrder[bossProgress].id) {
-            bossProgress++; playChompSound(); updateBossStackUI();
-            if (bossProgress >= 3) {
-              busy = true; state.score += 2; streak++;
-              chintuBox.className = 'chintu-box happy';
-              say('वाह! मेगा बॉस बर्गर तैयार! पूरे +5 कॉइन मिले! 🎉', 'BOSS WIN!');
-              addReward(5, 45, 1);
-              if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 90, origin: { y: 0.4 } });
-              setTimeout(() => startNewRound(false), 2500);
-            } else {
-              say(`बढ़िया! अब अगला ${bossOrder[bossProgress].hi} दो!`, 'Next item!');
-            }
-          } else {
-            playTone(250, 0.16, 'sawtooth', 0.1, 160);
-            say(`पहले ${bossOrder[bossProgress].hi} डालो ना!`, `Tap ${bossOrder[bossProgress].en} first!`);
-          }
-        });
-        tray.appendChild(btn);
-      });
-    }
-    function updateBossStackUI() {
-      bossStack.innerHTML = bossOrder.map((x, i) => `<span style="opacity:${i < bossProgress ? 1 : 0.28}">${x.emoji}</span>`).join('<span>+</span>');
-    }
-
-    // Memory Match Mini-Game (3 pairs = 6 cards!)
-    function startMemoryRound() {
-      tray.className = 'tray cols-2';
-      const picks = shuffle(YUMMY_ITEMS).slice(0, 3);
-      memCards = shuffle([...picks, ...picks]).map((item, i) => ({ item, idx: i, flipped: false, matched: false }));
-      memFlipped = []; memMatches = 0;
-      say('मेमोरी मैच! एक जैसे 2 कार्ड ढूँढो और +4 कॉइन जीतो!', 'Match the pairs!');
-      pollBanner.textContent = '🧠 एक जैसे जोड़े ढूँढो! (3 Pairs)';
-      renderMemoryTray();
-    }
-    function renderMemoryTray() {
-      tray.innerHTML = '';
-      memCards.forEach((c) => {
-        const btn = document.createElement('button');
-        btn.className = `plate mem-card${c.flipped ? ' flipped' : ''}${c.matched ? ' matched' : ''}`;
-        btn.innerHTML = `<div class="plate-emoji">${(c.flipped || c.matched) ? c.item.emoji : '❓'}</div><div class="plate-hi">${(c.flipped || c.matched) ? c.item.hi : 'छुओ'}</div>`;
-        btn.addEventListener('click', () => {
-          ensureAudio(); if (busy || c.flipped || c.matched || memFlipped.length >= 2) return;
-          c.flipped = true; memFlipped.push(c); playTone(560, 0.08, 'triangle', 0.1); renderMemoryTray();
-          if (memFlipped.length === 2) {
-            const [a, b] = memFlipped;
-            if (a.item.id === b.item.id) {
-              a.matched = true; b.matched = true; memFlipped = []; memMatches++;
-              playCoinSound(); renderMemoryTray();
-              if (memMatches >= 3) {
-                busy = true; state.score++; chintuBox.className = 'chintu-box happy';
-                say('कमाल! सभी जोड़े मिल गए! +4 कॉइन! 🎉', 'Memory Win!');
-                addReward(4, 35, 1);
-                if (typeof confetti === 'function') confetti({ particleCount: 75, spread: 80, origin: { y: 0.45 } });
-                setTimeout(() => startNewRound(false), 2300);
-              }
-            } else {
-              setTimeout(() => { a.flipped = false; b.flipped = false; memFlipped = []; renderMemoryTray(); }, 700);
-            }
-          }
-        });
-        tray.appendChild(btn);
-      });
-    }
-
-    function flyItem(item, btnEl) {
-      const r = btnEl.getBoundingClientRect(), c = chintuBox.getBoundingClientRect();
-      const f = document.createElement('div');
-      f.className = 'flying-item'; f.textContent = item.emoji;
-      f.style.left = `${r.left + r.width / 2 - 26}px`; f.style.top = `${r.top + r.height / 2 - 26}px`;
-      document.body.appendChild(f);
-      requestAnimationFrame(() => { f.style.left = `${c.left + c.width / 2 - 26}px`; f.style.top = `${c.top + c.height * 0.5 - 26}px`; f.style.transform = 'scale(0.55)'; f.style.opacity = '0.2'; });
-      setTimeout(() => f.remove(), 500);
-    }
-
-    function triggerCryHungry() {
-      ensureAudio(); if (busy) return;
-      playCrySound(); setBrows('sad'); setMouth('sad'); chintuBox.className = 'chintu-box crying';
-      say(`अरे बच्चों! मुझे बहुत ज़ोरों से भूख लगी है! ${currentTarget.hi} खिलाओ ना!`, `SO hungry!`);
-      setTimeout(() => { if (!busy) { chintuBox.className = 'chintu-box'; setBrows('happy'); setMouth('idle'); } }, 3200);
-    }
-    function triggerBurpReset() {
-      ensureAudio(); busy = true; playBurpSound(); chintuBox.className = 'chintu-box burping';
-      say('बुर्प्प! मेरा पेट गुब्बारा बन गया था! हीहीही!', 'Excuse me!');
-      if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 80, origin: { y: 0.55 } });
-      bellyLevel = 0; setTimeout(() => { updateBellyVisual(); busy = false; startNewRound(false); }, 1600);
-    }
-
-    // ======= TAB 2: GUESS CHALLENGE (Peek-a-Boo Hidden Silhouette — +2 Coins!) =======
-    const peekStage = document.getElementById('peekStage');
-    const peekEmoji = document.getElementById('peekEmoji');
-    const peekCurtain = document.getElementById('peekCurtain');
-    const guessHintText = document.getElementById('guessHintText');
-    const guessGrid = document.getElementById('guessGrid');
-
-    function movePeekHole() {
-      const x = 28 + Math.random() * 44;
-      const y = 28 + Math.random() * 44;
-      peekCurtain.style.setProperty('--px', `${x}%`);
-      peekCurtain.style.setProperty('--py', `${y}%`);
-    }
-    function startGuessRound() {
-      guessSolved = false;
-      peekStage.classList.remove('revealed');
-      guessTarget = YUMMY_ITEMS[Math.floor(Math.random() * YUMMY_ITEMS.length)];
-      peekEmoji.textContent = guessTarget.emoji;
-      movePeekHole();
-      guessHintText.textContent = `💡 हिंट: ${guessTarget.hint}`;
-      const opts = shuffle([guessTarget, ...shuffle(YUMMY_ITEMS.filter(x => x.id !== guessTarget.id)).slice(0, 3)]);
-      guessGrid.innerHTML = '';
-      opts.forEach((opt, i) => {
+      currentOptions.forEach((it, idx) => {
         const b = document.createElement('button');
-        b.className = 'guess-btn';
-        b.innerHTML = `<span class="plate-num">${i + 1}</span><div style="font-size:32px">${opt.emoji}</div><div style="font-size:11px">${opt.hi}</div>`;
+        b.className = `plate${it.prank?' prank-card':''}`;
+        b.innerHTML = `<span class="plate-num">${idx+1}</span><div class="plate-emoji">${it.emoji}</div><div class="plate-hi">${it.hi}</div><div class="plate-en">${it.en}</div>`;
         b.addEventListener('click', () => {
-          ensureAudio(); if (guessSolved) return;
-          if (opt.id === guessTarget.id) {
-            guessSolved = true;
-            b.classList.add('correct');
-            peekStage.classList.add('revealed');
-            addReward(2, 20, 1);
-            say(`वाह! सही पहचाना — यह ${guessTarget.hi} था! तुम्हें 2 कॉइन मिले!`);
-            if (typeof confetti === 'function') confetti({ particleCount: 65, spread: 75, origin: { y: 0.4 } });
-            setTimeout(() => startGuessRound(), 2000);
-          } else {
-            b.classList.add('wrong');
-            playTone(250, 0.16, 'sawtooth', 0.1, 150);
-            say(`अरे नहीं! यह ${opt.hi} नहीं है। फिर से हिंट पढ़ो और कोशिश करो!`);
+          ensureAudio(); if (busy) return;
+          if (it.prank) {
+            busy = true; chintuBox.className = `chintu-box ${it.prank==='spicy'?'spicy':it.prank==='sour'?'sour':'yuck'}`;
+            playTone(it.prank==='spicy'?760:220, 0.25, 'sawtooth', 0.14);
+            say(`आह्ह! मुझे ${it.hi} नहीं, ${currentTarget.hi} दो!`, 'Oh no!', `${it.prank}-alert`);
+            setTimeout(()=>{ busy=false; chintuBox.className='chintu-box'; }, 2400); return;
           }
+          if (it.id === currentTarget.id) {
+            busy = true; state.score++; bellyLevel = Math.min(8, bellyLevel + it.fill);
+            eatSnack.textContent = it.emoji; sipCup.textContent = it.emoji;
+            chintuBox.className = it.type==='drink'?'chintu-box drinking':'chintu-box eating';
+            say(`अम अम अम! वाह ${it.hi}! थैंक यू दोस्त! (+2 🪙)`, 'Yummy!');
+            addReward(2, 25, 1); updateBelly();
+            if (typeof confetti==='function') confetti({particleCount:55,spread:70});
+            if (bellyLevel>=8) { setTimeout(()=>{ bellyLevel=0; updateBelly(); say('बुर्प्प! पेट गुब्बारा हो गया!'); startNewRound(false); }, 2000); }
+            else setTimeout(()=>startNewRound(false), 2100);
+          } else { say(`अरे नहीं! यह तो ${it.hi} है — मुझे ${currentTarget.hi} चाहिए!`); }
         });
-        guessGrid.appendChild(b);
+        tray.appendChild(b);
       });
     }
-    document.getElementById('peekMoveBtn').addEventListener('click', () => { ensureAudio(); movePeekHole(); playTone(600, 0.08, 'sine', 0.1); });
-    document.getElementById('peekHintVoiceBtn').addEventListener('click', () => { ensureAudio(); if (guessTarget) say(guessTarget.hint); });
-    document.getElementById('peekNextBtn').addEventListener('click', () => { ensureAudio(); startGuessRound(); });
+    function startOdd() {
+      const base = drawTarget(), odd = shuffle([...YUMMY_ITEMS,...PRANK_ITEMS].filter(x=>x.id!==base.id))[0];
+      oddIndex = Math.floor(Math.random()*4); currentOptions = [base,base,base,base]; currentOptions[oddIndex] = odd;
+      say(`लेवल ${oddLevel}! अलग वाला कौन सा नंबर है?`, 'Odd One Out!');
+      pollBanner.textContent = `🤔 अलग वाला बताओ! (Lv.${oddLevel})`;
+      tray.innerHTML = '';
+      currentOptions.forEach((it,i)=>{
+        const b = document.createElement('button'); b.className='plate';
+        b.innerHTML = `<span class="plate-num">${i+1}</span><div class="plate-emoji">${it.emoji}</div><div class="plate-hi">${it.hi}</div>`;
+        b.addEventListener('click',()=>{ ensureAudio(); if (i===oddIndex){ state.score++; oddLevel++; addReward(3,30,1); say('शाबाश! बिल्कुल सही! (+3 🪙)'); if(typeof confetti==='function') confetti({particleCount:65}); setTimeout(()=>startNewRound(false),1600); } else say('गलत! फिर से ढूँढो!'); });
+        tray.appendChild(b);
+      });
+    }
+    function startBox() {
+      tray.className='tray cols-3'; say('3 जादुई बॉक्स हैं! 1, 2 या 3 खोलो!', 'Mystery Box!', 'magic-alert');
+      tray.innerHTML='';
+      for(let i=0;i<3;i++){
+        const b=document.createElement('button'); b.className='plate magic-box';
+        b.innerHTML=`<span class="plate-num">${i+1}</span><div class="plate-emoji">🎁</div><div class="plate-hi">बॉक्स ${i+1}</div>`;
+        b.addEventListener('click',()=>{ ensureAudio(); if(busy) return; busy=true; b.classList.add('opened'); const p=shuffle(['🎂','💎','🍫','🌶️'])[0]; b.querySelector('.plate-emoji').textContent=p; if(p==='🌶️'){ chintuBox.className='chintu-box spicy'; say('आह्ह! मिर्ची प्रैंक!'); addReward(1,10,1);} else { chintuBox.className='chintu-box happy'; say(`वाह! ${p} निकला! +4 कॉइन!`); addReward(4,30,1); if(typeof confetti==='function') confetti({particleCount:75}); } setTimeout(()=>startNewRound(false),2100); });
+        tray.appendChild(b);
+      }
+    }
+    function startBoss() {
+      bossOrder = shuffle(YUMMY_ITEMS.filter(x=>x.type==='eat')).slice(0,3); bossProgress=0;
+      bossStack.classList.add('show'); bossStack.textContent = bossOrder.map(x=>x.emoji).join(' → ');
+      say(`बॉस ऑर्डर: पहले ${bossOrder[0].hi}, फिर ${bossOrder[1].hi}, फिर ${bossOrder[2].hi}!`);
+      tray.innerHTML='';
+      shuffle([...bossOrder, PRANK_ITEMS[0]]).forEach((it,i)=>{
+        const b=document.createElement('button'); b.className=`plate${it.prank?' prank-card':''}`;
+        b.innerHTML=`<span class="plate-num">${i+1}</span><div class="plate-emoji">${it.emoji}</div><div class="plate-hi">${it.hi}</div>`;
+        b.addEventListener('click',()=>{ ensureAudio(); if(it.id===bossOrder[bossProgress]?.id){ bossProgress++; if(bossProgress>=3){ state.score+=2; addReward(5,45,1); say('बॉस बर्गर तैयार! +5 कॉइन! 🎉'); if(typeof confetti==='function') confetti({particleCount:85}); setTimeout(()=>startNewRound(false),1900);} else say(`अगला ${bossOrder[bossProgress].hi} दो!`); } else say(`पहले ${bossOrder[bossProgress].hi} दो!`); });
+        tray.appendChild(b);
+      });
+    }
+    function startMemory() {
+      tray.className='tray cols-3';
+      const picks = shuffle(YUMMY_ITEMS).slice(0,3);
+      memCards = shuffle([...picks,...picks]).map(item=>({item,f:false,m:false})); memFlipped=[]; memMatches=0;
+      say('एक जैसे जोड़े ढूँढो! (+4 🪙)'); renderMem();
+    }
+    function renderMem() {
+      tray.innerHTML='';
+      memCards.forEach(c=>{
+        const b=document.createElement('button'); b.className=`plate mem-card${c.f?' flipped':''}${c.m?' matched':''}`;
+        b.innerHTML=`<div class="plate-emoji">${c.f||c.m?c.item.emoji:'❓'}</div>`;
+        b.addEventListener('click',()=>{ ensureAudio(); if(c.f||c.m||memFlipped.length>=2) return; c.f=true; memFlipped.push(c); renderMem(); if(memFlipped.length===2){ const [a,x]=memFlipped; if(a.item.id===x.item.id){ a.m=x.m=true; memFlipped=[]; memMatches++; if(memMatches>=3){ addReward(4,35,1); say('मेमोरी जीत! +4 कॉइन!'); setTimeout(()=>startNewRound(false),1600);} renderMem(); } else setTimeout(()=>{a.f=x.f=false;memFlipped=[];renderMem();},650); } });
+        tray.appendChild(b);
+      });
+    }
 
-    // ======= TAB 3: LEARN (Kids Reading Section!) =======
-    const learnCats = document.getElementById('learnCats');
-    const learnGrid = document.getElementById('learnGrid');
+    // ======= TAB 2: JUNGLE DRIVE & JUMP GAME (Canvas 2D!) =======
+    const dc = document.getElementById('driveCanvas'), ctx = dc.getContext('2d');
+    let dRunning = false, dDist = 0, dCoins = 0, dRaf = null, dY = 158, dVy = 0, dObs = [], dCoinArr = [], dBgX = 0;
+    function renderVehicleStrip() {
+      const strip = document.getElementById('vehicleStrip'); strip.innerHTML = '';
+      VEHICLES.forEach(v => {
+        const owned = state.ownedVehicles.includes(v.id), active = state.activeVehicle === v.id;
+        const b = document.createElement('button'); b.className = `veh-chip${active?' active':''}`;
+        b.innerHTML = `<span style="font-size:22px">${v.emoji}</span><span>${v.name}</span><span>${active?'✓ चालू':owned?'चुनो':`${v.price} 🪙`}</span>`;
+        b.addEventListener('click', () => {
+          ensureAudio();
+          if (owned) state.activeVehicle = v.id;
+          else if (state.coins >= v.price) { state.coins -= v.price; state.ownedVehicles.push(v.id); state.activeVehicle = v.id; showToast(`${v.name} खरीदी!`); }
+          else showToast(`${v.price} कॉइन चाहिए!`);
+          saveState(); renderVehicleStrip(); drawDriveFrame();
+        });
+        strip.appendChild(b);
+      });
+    }
+    function drawDriveFrame() {
+      const veh = VEHICLES.find(v=>v.id===state.activeVehicle) || VEHICLES[0];
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(0,0,380,145);
+      ctx.fillStyle = '#15803d'; ctx.fillRect(0,115,380,45);
+      // Moving jungle trees
+      for (let i=0;i<6;i++){ const tx = ((i*82 - dBgX*0.5)%490 + 490)%490 - 40; ctx.font='34px serif'; ctx.fillText(i%2?'🌴':'🌳', tx, 132); }
+      // Road
+      ctx.fillStyle = '#334155'; ctx.fillRect(0,156,380,64);
+      ctx.fillStyle = '#facc15';
+      for (let i=0;i<8;i++){ const rx = ((i*65 - dBgX)%520 + 520)%520 - 40; ctx.fillRect(rx,184,32,6); }
+      // Obstacles & Coins
+      dObs.forEach(o=>{ ctx.font='28px serif'; ctx.fillText(o.e, o.x, 174); });
+      dCoinArr.forEach(c=>{ ctx.font='24px serif'; ctx.fillText('🪙', c.x, c.y); });
+      // Vehicle (flipped to face right!)
+      ctx.save(); ctx.translate(64, dY); ctx.scale(-1,1); ctx.font='38px serif'; ctx.textAlign='center'; ctx.fillText(veh.emoji, 0, 12); ctx.restore();
+    }
+    function driveLoop() {
+      if (!dRunning) return;
+      const veh = VEHICLES.find(v=>v.id===state.activeVehicle) || VEHICLES[0];
+      dBgX += veh.speed; dDist += 0.25;
+      dVy += 0.68; dY += dVy; if (dY > 158) { dY = 158; dVy = 0; }
+      if (Math.random() < 0.018 && (dObs.length===0 || dObs[dObs.length-1].x < 210)) dObs.push({x:400, e:Math.random()<0.5?'🪨':'🪵'});
+      if (Math.random() < 0.03) dCoinArr.push({x:400, y: 112 + Math.random()*38});
+      dObs.forEach(o=>o.x -= veh.speed); dObs = dObs.filter(o=>o.x>-40);
+      dCoinArr.forEach(c=>c.x -= veh.speed);
+      dCoinArr = dCoinArr.filter(c=>{
+        if (Math.abs(c.x-64)<26 && Math.abs(c.y-dY)<32) { dCoins++; addReward(1,3,0); return false; }
+        return c.x>-30;
+      });
+      for (const o of dObs) {
+        if (Math.abs(o.x-64)<22 && dY>142) {
+          dRunning = false; document.getElementById('driveStateLbl').textContent = 'टकरा गए! फिर खेलें';
+          say('ओह! पत्थर से टकरा गए! फिर से रेस लगाओ!'); return;
+        }
+      }
+      document.getElementById('driveDist').textContent = Math.floor(dDist);
+      document.getElementById('driveRunCoins').textContent = dCoins;
+      drawDriveFrame();
+      dRaf = requestAnimationFrame(driveLoop);
+    }
+    document.getElementById('driveJumpBtn').addEventListener('click', ()=>{ ensureAudio(); if (dY>=156) { dVy=-11.8; playTone(480,0.1,'sine',0.1,780); } });
+    document.getElementById('driveStartBtn').addEventListener('click', ()=>{ ensureAudio(); if (dRunning) { dBgX+=18; return; } dRunning=true; dDist=0; dCoins=0; dObs=[]; dCoinArr=[]; dY=158; dVy=0; document.getElementById('driveStateLbl').textContent='चल रहे हैं!'; driveLoop(); });
+
+    // ======= TAB 3: GUESS CHALLENGE =======
+    const peekStage=document.getElementById('peekStage'), peekEmoji=document.getElementById('peekEmoji'), peekCurtain=document.getElementById('peekCurtain');
+    function movePeek(){ peekCurtain.style.setProperty('--px',`${28+Math.random()*44}%`); peekCurtain.style.setProperty('--py',`${28+Math.random()*44}%`); }
+    function startGuess(){
+      guessSolved=false; peekStage.classList.remove('revealed');
+      guessTarget = YUMMY_ITEMS[Math.floor(Math.random()*YUMMY_ITEMS.length)];
+      peekEmoji.textContent = guessTarget.emoji; movePeek();
+      document.getElementById('guessHintText').textContent = `💡 हिंट: ${guessTarget.hint}`;
+      const g = document.getElementById('guessGrid'); g.innerHTML='';
+      shuffle([guessTarget, ...shuffle(YUMMY_ITEMS.filter(x=>x.id!==guessTarget.id)).slice(0,3)]).forEach((o,i)=>{
+        const b=document.createElement('button'); b.className='guess-btn';
+        b.innerHTML=`<span class="plate-num">${i+1}</span><div style="font-size:30px">${o.emoji}</div><div style="font-size:10.5px">${o.hi}</div>`;
+        b.addEventListener('click',()=>{ ensureAudio(); if(guessSolved) return; if(o.id===guessTarget.id){ guessSolved=true; b.classList.add('correct'); peekStage.classList.add('revealed'); addReward(2,20,1); say(`वाह! सही पहचाना — ${guessTarget.hi}! +2 कॉइन!`); if(typeof confetti==='function') confetti({particleCount:60}); setTimeout(startGuess,1800); } else { b.classList.add('wrong'); say('फिर से हिंट पढ़ो!'); } });
+        g.appendChild(b);
+      });
+    }
+    document.getElementById('peekMoveBtn').addEventListener('click', movePeek);
+    document.getElementById('peekHintVoiceBtn').addEventListener('click', ()=>guessTarget&&say(guessTarget.hint));
+    document.getElementById('peekNextBtn').addEventListener('click', startGuess);
+
+    // ======= TAB 4: FULL LEARNING =======
     const LEARN_TABS = [
-      { id: 'hindi', lbl: 'अ आ इ (हिंदी)' },
-      { id: 'abcd', lbl: 'A B C D' },
-      { id: 'nums', lbl: '1 - 20 गिनती' },
-      { id: 'colors', lbl: 'रंग (Colors)' }
+      {id:'swar',lbl:'अ-अः (स्वर)'},{id:'vyanjan',lbl:'क-ज्ञ (व्यंजन)'},{id:'abcd',lbl:'A-Z पूरा'},
+      {id:'nums',lbl:'1-20 गिनती'},{id:'colors',lbl:'12 रंग'},{id:'animals',lbl:'जानवर'}
     ];
-    function renderLearn() {
-      learnCats.innerHTML = '';
-      LEARN_TABS.forEach(t => {
-        const b = document.createElement('button');
-        b.className = `learn-cat${learnCat === t.id ? ' active' : ''}`;
-        b.textContent = t.lbl;
-        b.addEventListener('click', () => { learnCat = t.id; renderLearn(); });
-        learnCats.appendChild(b);
-      });
-      learnGrid.innerHTML = '';
-      LEARN_DATA[learnCat].forEach(item => {
-        const c = document.createElement('button');
-        c.className = 'learn-card';
-        c.innerHTML = `<div class="learn-big">${item.b}</div><div class="learn-lbl">${item.t}</div>`;
-        c.addEventListener('click', () => {
-          ensureAudio();
-          say(item.t);
-          addReward(1, 5, 0);
-        });
-        learnGrid.appendChild(c);
+    function renderLearn(){
+      const lc=document.getElementById('learnCats'), lg=document.getElementById('learnGrid');
+      lc.innerHTML=''; lg.innerHTML='';
+      LEARN_TABS.forEach(t=>{ const b=document.createElement('button'); b.className=`cat-btn${learnCat===t.id?' active':''}`; b.textContent=t.lbl; b.addEventListener('click',()=>{learnCat=t.id;renderLearn();}); lc.appendChild(b); });
+      LEARN_DATA[learnCat].forEach(it=>{
+        const c=document.createElement('button'); c.className='learn-card';
+        c.innerHTML = it.hex ? `<div class="color-swatch" style="background:${it.hex}"></div><div class="learn-lbl">${it.t}</div>` : `<div class="learn-big">${it.b}</div><div class="learn-lbl">${it.t}</div>`;
+        c.addEventListener('click',()=>{ ensureAudio(); say(it.t); addReward(1,4,0); });
+        lg.appendChild(c);
       });
     }
 
-    // ======= TAB 4: SHOP (Characters, Clothes/Glasses, Worlds!) =======
-    const shopGrid = document.getElementById('shopGrid');
-    document.querySelectorAll('#shopCats .learn-cat').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#shopCats .learn-cat').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        shopCat = b.dataset.scat;
-        renderShop();
-      });
-    });
-    function renderShop() {
+    // ======= TAB 5: SHOP =======
+    document.querySelectorAll('#shopCats .cat-btn').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#shopCats .cat-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); shopCat=b.dataset.scat; renderShop(); }));
+    function renderShop(){
       shopCoins.textContent = state.coins;
-      shopGrid.innerHTML = '';
-      if (shopCat === 'chars') {
-        SHOP_CHARS.forEach(ch => {
-          const owned = state.ownedChars.includes(ch.id);
-          const using = state.activeChar === ch.id;
-          const card = document.createElement('div');
-          card.className = `shop-item${using ? ' equipped' : ''}`;
-          card.innerHTML = `<div class="shop-item-emoji">${ch.emoji}</div><div class="shop-item-name">${ch.name}</div><button class="shop-buy-btn ${using ? 'using' : owned ? 'owned' : ''}" ${!owned && state.coins < ch.price ? 'disabled' : ''}>${using ? '✓ लगा है' : owned ? 'पहनो / चुनो' : `खरीदो ${ch.price} 🪙`}</button>`;
-          card.querySelector('button').addEventListener('click', () => {
-            ensureAudio();
-            if (owned) { state.activeChar = ch.id; showToast(`${ch.name} चुन लिया!`); }
-            else if (state.coins >= ch.price) { state.coins -= ch.price; state.ownedChars.push(ch.id); state.activeChar = ch.id; playLevelUp(); showToast(`${ch.name} खरीद लिया!`); }
-            saveState(); renderCharacterSvg(); renderShop();
-          });
-          shopGrid.appendChild(card);
-        });
-      } else if (shopCat === 'outfits') {
-        SHOP_OUTFITS.forEach(it => {
-          const owned = state.ownedOutfits.includes(it.id);
-          const key = it.slot === 'glasses' ? 'activeGlasses' : it.slot === 'head' ? 'activeHead' : 'activeDress';
-          const using = state[key] === it.id;
-          const card = document.createElement('div');
-          card.className = `shop-item${using ? ' equipped' : ''}`;
-          card.innerHTML = `<div class="shop-item-emoji">${it.emoji}</div><div class="shop-item-name">${it.name}</div><button class="shop-buy-btn ${using ? 'using' : owned ? 'owned' : ''}" ${!owned && state.coins < it.price ? 'disabled' : ''}>${using ? '✓ पहना है (हटाएँ)' : owned ? 'पहनाएँ' : `खरीदो ${it.price} 🪙`}</button>`;
-          card.querySelector('button').addEventListener('click', () => {
-            ensureAudio();
-            if (using) { state[key] = null; }
-            else if (owned) { state[key] = it.id; showToast(`${it.name} पहना दिया!`); }
-            else if (state.coins >= it.price) { state.coins -= it.price; state.ownedOutfits.push(it.id); state[key] = it.id; playCoinSound(); showToast(`${it.name} खरीद लिया!`); }
-            saveState(); renderCharacterSvg(); renderShop();
-          });
-          shopGrid.appendChild(card);
-        });
-      } else {
-        SHOP_WORLDS.forEach(w => {
-          const owned = state.ownedWorlds.includes(w.id);
-          const using = state.activeWorld === w.id;
-          const card = document.createElement('div');
-          card.className = `shop-item${using ? ' equipped' : ''}`;
-          card.innerHTML = `<div class="shop-item-emoji">${w.emoji}</div><div class="shop-item-name">${w.name}</div><button class="shop-buy-btn ${using ? 'using' : owned ? 'owned' : ''}" ${!owned && state.coins < w.price ? 'disabled' : ''}>${using ? '✓ चालू है' : owned ? 'बदलें' : `खरीदो ${w.price} 🪙`}</button>`;
-          card.querySelector('button').addEventListener('click', () => {
-            ensureAudio();
-            if (owned) { state.activeWorld = w.id; }
-            else if (state.coins >= w.price) { state.coins -= w.price; state.ownedWorlds.push(w.id); state.activeWorld = w.id; playCoinSound(); }
-            saveState(); applyWorld(); renderShop();
-          });
-          shopGrid.appendChild(card);
-        });
-      }
-    }
-
-    // ======= TAB 5: LEVELS MAP =======
-    const levelList = document.getElementById('levelList');
-    function renderLevels() {
-      levelList.innerHTML = '';
-      LEVELS_DATA.forEach(lv => {
-        const canUnlock = state.wins >= lv.reqWins && state.coins >= lv.reqCoins;
-        const unlocked = lv.lv <= state.unlockedLevel || canUnlock;
-        if (canUnlock && lv.lv > state.unlockedLevel) state.unlockedLevel = lv.lv;
-        const row = document.createElement('div');
-        row.className = `level-row${unlocked ? ' unlocked' : ' locked'}`;
-        row.innerHTML = `
-          <div class="level-num">${unlocked ? lv.lv : '🔒'}</div>
-          <div class="level-info">
-            <div class="level-name">${lv.name}</div>
-            <div class="level-req">${unlocked ? `इनाम: ${lv.reward}` : `चाहिए: ${lv.reqWins} जीत & ${lv.reqCoins} 🪙`}</div>
-          </div>
-          <button class="level-btn${unlocked ? '' : ' lock'}">${unlocked ? 'खेलें ▶' : 'लॉक्ड'}</button>
-        `;
-        row.querySelector('button').addEventListener('click', () => {
+      const g = document.getElementById('shopGrid'); g.innerHTML='';
+      const list = shopCat==='chars'?SHOP_CHARS:shopCat==='outfits'?SHOP_OUTFITS:SHOP_WORLDS;
+      list.forEach(it=>{
+        const owned = shopCat==='chars'?state.ownedChars.includes(it.id):shopCat==='outfits'?state.ownedOutfits.includes(it.id):state.ownedWorlds.includes(it.id);
+        const key = shopCat==='outfits'?(it.slot==='glasses'?'activeGlasses':it.slot==='head'?'activeHead':'activeDress'):null;
+        const using = shopCat==='chars'?state.activeChar===it.id:shopCat==='outfits'?state[key]===it.id:state.activeWorld===it.id;
+        const d = document.createElement('div'); d.className=`shop-item${using?' equipped':''}`;
+        d.innerHTML=`<div style="font-size:34px">${it.emoji}</div><div style="font-size:11px;font-weight:900">${it.name}</div><button class="shop-buy-btn ${using?'using':owned?'owned':''}" ${!owned&&state.coins<it.price?'disabled':''}>${using?'✓ चालू':owned?'लगाओ':`खरीदो ${it.price} 🪙`}</button>`;
+        d.querySelector('button').addEventListener('click',()=>{
           ensureAudio();
-          if (!unlocked) { showToast(`पहले ${lv.reqWins} चैलेंज जीतो!`); return; }
-          if (lv.mode === 'guess') switchTab('guess');
-          else {
-            gameMode = lv.mode;
-            document.querySelectorAll('.mode-btn').forEach(mb => mb.classList.toggle('active', mb.dataset.mode === gameMode));
-            switchTab('play');
-            startNewRound(false);
-          }
+          if(shopCat==='chars'){ if(owned) state.activeChar=it.id; else if(state.coins>=it.price){ state.coins-=it.price; state.ownedChars.push(it.id); state.activeChar=it.id; } }
+          else if(shopCat==='outfits'){ if(using) state[key]=null; else if(owned) state[key]=it.id; else if(state.coins>=it.price){ state.coins-=it.price; state.ownedOutfits.push(it.id); state[key]=it.id; } }
+          else { if(owned) state.activeWorld=it.id; else if(state.coins>=it.price){ state.coins-=it.price; state.ownedWorlds.push(it.id); state.activeWorld=it.id; } }
+          saveState(); renderCharacterSvg(); applyWorld(); renderShop();
         });
-        levelList.appendChild(row);
+        g.appendChild(d);
       });
     }
 
-    // ======= NAVIGATION & CONTROLS =======
-    function switchTab(tabId) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
-      if (tabId === 'guess') startGuessRound();
-      if (tabId === 'learn') renderLearn();
-      if (tabId === 'shop') renderShop();
-      if (tabId === 'levels') renderLevels();
-    }
-    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { ensureAudio(); switchTab(b.dataset.tab); playTone(560, 0.06, 'triangle', 0.09); }));
-
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        ensureAudio();
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        gameMode = btn.dataset.mode;
-        playTone(580, 0.08, 'triangle', 0.11);
-        startNewRound(false);
+    // ======= TAB 6: LEVELS =======
+    function renderLevels(){
+      document.getElementById('lvHeroNum').textContent = state.level;
+      document.getElementById('lvHeroWins').textContent = state.wins;
+      document.getElementById('lvHeroCoins').textContent = state.coins;
+      const list = document.getElementById('levelList'); list.innerHTML='';
+      LEVELS_DATA.forEach(lv=>{
+        const ok = lv.lv<=state.unlockedLevel || (state.wins>=lv.reqWins && state.coins>=lv.reqCoins);
+        if(ok && lv.lv>state.unlockedLevel) state.unlockedLevel = lv.lv;
+        const r=document.createElement('div'); r.className=`level-row${ok?' unlocked':' locked'}`;
+        r.innerHTML=`<div class="level-num">${ok?lv.lv:'🔒'}</div><div class="level-info"><div class="level-name">${lv.name}</div><div class="level-req">${ok?`इनाम: ${lv.reward}`:`चाहिए: ${lv.reqWins} जीत & ${lv.reqCoins} 🪙`}</div></div><button class="level-btn${ok?'':' lock'}">${ok?'खेलें':'लॉक्ड'}</button>`;
+        r.querySelector('button').addEventListener('click',()=>{ if(!ok) return showToast(`पहले ${lv.reqWins} जीत पूरी करें!`); if(['drive','guess'].includes(lv.mode)) switchTab(lv.mode); else { gameMode=lv.mode; switchTab('play'); startNewRound(false); } });
+        list.appendChild(r);
       });
-    });
-
-    async function toggleVoiceoverMic() {
-      ensureAudio(); voiceoverMode = !voiceoverMode;
-      voiceoverBtn.classList.toggle('on', voiceoverMode);
-      voiceoverBtn.textContent = voiceoverMode ? '🎙️ ON' : '🎙️ आवाज़';
-      if (!voiceoverMode) {
-        if (micRaf) cancelAnimationFrame(micRaf);
-        if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-        setMouth('idle'); return;
-      }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const src = audioCtx.createMediaStreamSource(micStream);
-        const analyser = audioCtx.createAnalyser(); analyser.fftSize = 256; src.connect(analyser);
-        const buf = new Uint8Array(analyser.frequencyBinCount);
-        const tick = () => {
-          if (!voiceoverMode) return;
-          analyser.getByteFrequencyData(buf);
-          let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i];
-          const avg = sum / buf.length;
-          if (!busy) { if (avg > 18) setMouth('open', avg / 48); else setMouth('idle'); }
-          micRaf = requestAnimationFrame(tick);
-        };
-        tick();
-      } catch (e) { hiPrompt.textContent = 'AI आवाज़ बंद! अब अपनी आवाज़ में बोलें!'; }
     }
 
-    function scheduleAutoPick() {
-      clearTimeout(autoTimer);
-      autoTimer = setTimeout(() => {
-        if (!autoPlay || busy || gameMode !== 'feed') return;
-        const btn = Array.from(document.querySelectorAll('.plate')).find(el => el.dataset.id === currentTarget.id);
-        if (btn) handlePick(currentTarget, btn);
-      }, 2400);
+    // ======= NAV & GLOBAL BUTTONS =======
+    function switchTab(id){
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${id}`));
+      if(id==='drive'){ renderVehicleStrip(); drawDriveFrame(); }
+      if(id==='guess') startGuess();
+      if(id==='learn') renderLearn();
+      if(id==='shop') renderShop();
+      if(id==='levels') renderLevels();
     }
+    document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{ ensureAudio(); switchTab(b.dataset.tab); }));
+    document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{ ensureAudio(); document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); gameMode=b.dataset.mode; startNewRound(false); }));
 
-    document.getElementById('startBtn').addEventListener('click', () => { ensureAudio(); document.getElementById('startOverlay').style.display = 'none'; startNewRound(true); });
-    document.getElementById('timerToggleBtn').addEventListener('click', (e) => { ensureAudio(); timerEnabled = !timerEnabled; e.target.classList.toggle('on', timerEnabled); e.target.textContent = timerEnabled ? '⏱️ ON' : '⏱️ 10s'; if (timerEnabled) startCountdown(); else { stopCountdown(); timerRing.classList.remove('show'); } });
-    speechBubble.addEventListener('click', () => { ensureAudio(); say(hiPrompt.textContent); });
-    chintuBox.addEventListener('click', () => { ensureAudio(); if (busy) return; chintuBox.className = 'chintu-box happy'; playTone(600, 0.12, 'sine', 0.14, 820); say('हीही! गुदगुदी हो रही है दोस्त!'); setTimeout(() => { if (!busy) chintuBox.className = 'chintu-box'; }, 900); });
-    document.getElementById('muteBtn').addEventListener('click', (e) => { muted = !muted; e.target.textContent = muted ? '🔇' : '🔊'; if (muted && 'speechSynthesis' in window) window.speechSynthesis.cancel(); });
-    document.getElementById('autoBtn').addEventListener('click', (e) => { ensureAudio(); autoPlay = !autoPlay; e.target.classList.toggle('active', autoPlay); e.target.textContent = autoPlay ? '⏸ रोकें' : '▶ ऑटो'; if (autoPlay && !busy) scheduleAutoPick(); else clearTimeout(autoTimer); });
-    document.getElementById('cleanLiveBtn').addEventListener('click', () => shell.classList.toggle('clean-live'));
-    document.getElementById('exitCleanBtn').addEventListener('click', () => shell.classList.remove('clean-live'));
-    let isLongMode = false;
-    document.getElementById('formatBtn').addEventListener('click', (e) => {
-      isLongMode = !isLongMode; shell.classList.toggle('mode-long', isLongMode);
-      e.target.textContent = isLongMode ? '📱 9:16' : '🖥️ 16:9';
-      if (window.AndroidTTS && typeof window.AndroidTTS.setOrientation === 'function') window.AndroidTTS.setOrientation(isLongMode ? 'landscape' : 'portrait');
-    });
-    document.getElementById('ytLiveBtn').addEventListener('click', () => {
-      if (window.AndroidTTS && typeof window.AndroidTTS.openYouTubeLive === 'function') window.AndroidTTS.openYouTubeLive();
-      else say('YouTube ऐप में Go Live -> Screen Share चुनकर यह गेम लाइव चलाएँ!');
-    });
-    voiceoverBtn.addEventListener('click', toggleVoiceoverMic);
-    document.getElementById('cryBtn').addEventListener('click', triggerCryHungry);
-    document.getElementById('likeBtn').addEventListener('click', () => { ensureAudio(); likePop.classList.add('show'); say('दोस्तों! वीडियो अच्छा लगे तो लाइक और सब्सक्राइब दबा दो!'); setTimeout(() => likePop.classList.remove('show'), 3000); });
-    document.getElementById('burpBtn').addEventListener('click', triggerBurpReset);
-    document.getElementById('hintVoiceBtn').addEventListener('click', () => {
-      ensureAudio();
-      const idx = gameMode === 'odd' ? oddIndex : currentOptions.findIndex(x => x.id === currentTarget.id);
-      if (idx >= 0) { const w = ['एक', 'दो', 'तीन', 'चार']; say(`बच्चों! ${w[idx]} नंबर वाला छुओ!`); document.querySelectorAll('.plate').forEach((el, i) => el.classList.toggle('hint', i === idx)); }
-    });
-    document.getElementById('voiceSettingsBtn').addEventListener('click', () => {
-      if (window.AndroidTTS && typeof window.AndroidTTS.openVoiceSettings === 'function') window.AndroidTTS.openVoiceSettings();
-      else showToast('Android APK में बेस्ट हिंदी वॉइस चुनें!');
-    });
-    document.getElementById('updateAppBtn').addEventListener('click', () => {
-      if (window.AndroidTTS && typeof window.AndroidTTS.checkUpdate === 'function') window.AndroidTTS.checkUpdate();
-      else showToast('अपडेट बटन Android APK में चलता है!');
-    });
+    document.getElementById('permLikeBtn').addEventListener('click',()=>{ ensureAudio(); say('दोस्तों! वीडियो अच्छा लगे तो लाइक और सब्सक्राइब ज़रूर करो!'); showToast('👍 लाइक करो! धन्यवाद!'); if(typeof confetti==='function') confetti({particleCount:35,spread:60,origin:{y:0.2}}); });
+    document.getElementById('permShareBtn').addEventListener('click',()=>{ ensureAudio(); say('अपने दोस्तों को भी यह गेम शेयर करो!'); if(navigator.share){ navigator.share({title:'शेरू और चिंटू गेम',text:'बच्चों का सबसे मज़ेदार हिंदी गेम!'}).catch(()=>{}); } else showToast('📤 लिंक शेयर करें!'); });
+    document.getElementById('startBtn').addEventListener('click',()=>{ ensureAudio(); document.getElementById('startOverlay').style.display='none'; startNewRound(true); });
+    document.getElementById('muteBtn').addEventListener('click',(e)=>{ muted=!muted; e.target.textContent=muted?'🔇':'🔊'; });
+    document.getElementById('cleanLiveBtn').addEventListener('click',()=>shell.classList.toggle('clean-live'));
+    document.getElementById('exitCleanBtn').addEventListener('click',()=>shell.classList.remove('clean-live'));
+    let isLong=false;
+    document.getElementById('formatBtn').addEventListener('click',(e)=>{ isLong=!isLong; shell.classList.toggle('mode-long',isLong); e.target.textContent=isLong?'📱 9:16':'🖥️ 16:9'; if(window.AndroidTTS?.setOrientation) window.AndroidTTS.setOrientation(isLong?'landscape':'portrait'); });
+    document.getElementById('ytLiveBtn').addEventListener('click',()=>{ if(window.AndroidTTS?.openYouTubeLive) window.AndroidTTS.openYouTubeLive(); else showToast('YouTube ऐप → Go Live → Screen Share!'); });
+    document.getElementById('cryBtn').addEventListener('click',()=>{ chintuBox.className='chintu-box crying'; say('अरे बच्चों! मुझे ज़ोरों से भूख लगी है!'); setTimeout(()=>chintuBox.className='chintu-box',2500); });
+    document.getElementById('burpBtn').addEventListener('click',()=>{ chintuBox.className='chintu-box burping'; say('बुर्प्प! पेट भर गया!'); setTimeout(()=>chintuBox.className='chintu-box',1500); });
+    document.getElementById('hintVoiceBtn').addEventListener('click',()=>{ const idx=gameMode==='odd'?oddIndex:currentOptions.findIndex(x=>x.id===currentTarget.id); if(idx>=0){ say(`बच्चों! ${['एक','दो','तीन','चार'][idx]} नंबर वाला छुओ!`); } });
+    document.getElementById('voiceSettingsBtn').addEventListener('click',()=>{ if(window.AndroidTTS?.openVoiceSettings) window.AndroidTTS.openVoiceSettings(); else showToast('Android APK में हिंदी वॉइस चुनें!'); });
+    document.getElementById('updateAppBtn').addEventListener('click',()=>{ if(window.AndroidTTS?.checkUpdate) window.AndroidTTS.checkUpdate(); else showToast('अपडेट Android APK में चलता है!'); });
 
-    // Init
-    saveState();
-    applyWorld();
-    renderCharacterSvg();
+    saveState(); applyWorld(); renderCharacterSvg();
   </script>
 </body>
 </html>
