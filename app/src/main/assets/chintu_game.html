@@ -383,6 +383,15 @@
       0%,100% { transform: scale(1); }
       50% { transform: scale(1.07); }
     }
+
+    /* v7.0.1 Ultra-Compact Top Bar & Zero-Overlap Fix */
+    .top-bar { padding: 5px 4px 2px !important; gap: 2px !important; flex-wrap: nowrap !important; }
+    .hud-left, .controls { gap: 2px !important; }
+    .score-pill { font-size: 10px !important; padding: 3px 5px !important; border-width: 1.5px !important; }
+    .pill-btn { font-size: 10px !important; padding: 4px 5.5px !important; min-width: 0 !important; flex-shrink: 1 !important; }
+    .perm-cta { top: 34px !important; right: 6px !important; gap: 3px !important; }
+    .perm-cta button { font-size: 8.5px !important; padding: 2px 6px !important; }
+    .xp-strip { margin-top: 22px !important; }
   </style>
 </head>
 <body>
@@ -394,15 +403,15 @@
     <!-- Top Persistent Bar -->
     <div class="top-bar">
       <div class="hud-left">
-        <button id="recBtn" class="pill-btn rec-btn">📹 रिकॉर्ड</button>
-        <button id="ytLiveBtn" class="pill-btn" style="background:#ef233c;color:#fff">▶ Live</button>
+        <button id="recBtn" class="pill-btn rec-btn" title="रिकॉर्ड">📹</button>
+        <button id="ytLiveBtn" class="pill-btn" style="background:#ef233c;color:#fff" title="Live">▶Live</button>
         <div class="score-pill coin-pill">🪙 <span id="coinText">0</span></div>
         <div class="score-pill">⭐ <span id="scoreText">0</span></div>
       </div>
       <div class="controls">
         <button id="muteBtn" class="pill-btn">🔊</button>
-        <button id="formatBtn" class="pill-btn" style="background:#6d28d9;color:#fff">🖥️ 16:9</button>
-        <button id="outroQuickBtn" class="pill-btn" style="background:#ec4899;color:#fff" title="वीडियो एंडिंग बोलो">🎬 बाय</button>
+        <button id="formatBtn" class="pill-btn" style="background:#6d28d9;color:#fff" title="16:9">16:9</button>
+        <button id="outroQuickBtn" class="pill-btn" style="background:#ec4899;color:#fff" title="बाय-बाय आउट्रो">🎬</button>
         <button id="settingsBtn" class="pill-btn" style="background:#0f172a;color:#fde047" title="सेटिंग्स">⚙️</button>
         <button id="cleanLiveBtn" class="pill-btn">✨</button>
       </div>
@@ -758,7 +767,7 @@
 
     let streak = 0, bellyLevel = 0, gameMode = 'feed', oddLevel = 1, oddIndex = 0;
     let timerEnabled = false, countdown = 10, countdownInterval = null;
-    let muted = false, busy = false, deck = [], currentTarget = YUMMY_ITEMS[0], currentOptions = [];
+    let muted = false, busy = false, busyUntil = 0, deck = [], currentTarget = YUMMY_ITEMS[0], currentOptions = [];
     let audioCtx = null, bossOrder = [], bossProgress = 0, memCards = [], memFlipped = [], memMatches = 0;
     let guessTarget = null, guessSolved = false, learnCat = 'swar', shopCat = 'chars';
 
@@ -784,7 +793,8 @@
       speechFallbackTimer = null;
       const cb = speechDoneCb;
       speechDoneCb = null;
-      if (cb) setTimeout(cb, 480);
+      busy = false; busyUntil = 0;
+      if (cb) setTimeout(cb, 420);
     }
     window.onChintuSpeakStart = () => {};
     window.onChintuSpeakEnd = () => { finishSpeech(); };
@@ -911,7 +921,7 @@
       renderCharacterSvg();
     }
     function startNewRound(first=false) {
-      busy = false; clearInterval(countdownInterval); bossStack.classList.remove('show');
+      busy = false; busyUntil = 0; clearInterval(countdownInterval); bossStack.classList.remove('show');
       chintuBox.className = 'chintu-box'; tray.className = 'tray';
       if (gameMode === 'odd') { startOdd(); return; }
       if (gameMode === 'box') { startBox(); return; }
@@ -928,14 +938,14 @@
         b.className = `plate${it.prank?' prank-card':''}`;
         b.innerHTML = `<span class="plate-num">${idx+1}</span><div class="plate-emoji">${it.emoji}</div><div class="plate-hi">${it.hi}</div><div class="plate-en">${it.en}</div>`;
         b.addEventListener('click', () => {
-          ensureAudio(); if (busy) return;
+          ensureAudio(); if (busy && Date.now() < busyUntil) return; busy = false;
           if (it.prank) {
-            busy = true; chintuBox.className = `chintu-box ${it.prank==='spicy'?'spicy':it.prank==='sour'?'sour':'yuck'}`;
+            busy = true; busyUntil = Date.now() + 3200; chintuBox.className = `chintu-box ${it.prank==='spicy'?'spicy':it.prank==='sour'?'sour':'yuck'}`;
             playTone(it.prank==='spicy'?760:220, 0.25, 'sawtooth', 0.14);
             say(`आह्ह! मुझे ${it.hi} नहीं, ${currentTarget.hi} दो!`, 'Oh no!', `${it.prank}-alert`, 1.24, 0.92, ()=>{ busy=false; chintuBox.className='chintu-box'; }); return;
           }
           if (it.id === currentTarget.id) {
-            busy = true; state.score++; bellyLevel = Math.min(8, bellyLevel + it.fill);
+            busy = true; busyUntil = Date.now() + 4500; state.score++; bellyLevel = Math.min(8, bellyLevel + it.fill);
             eatSnack.textContent = it.emoji; sipCup.textContent = it.emoji;
             chintuBox.className = it.type==='drink'?'chintu-box drinking':'chintu-box eating';
             addReward(2, 25, 1); updateBelly();
@@ -968,7 +978,7 @@
       for(let i=0;i<3;i++){
         const b=document.createElement('button'); b.className='plate magic-box';
         b.innerHTML=`<span class="plate-num">${i+1}</span><div class="plate-emoji">🎁</div><div class="plate-hi">बॉक्स ${i+1}</div>`;
-        b.addEventListener('click',()=>{ ensureAudio(); if(busy) return; busy=true; b.classList.add('opened'); const p=shuffle(['🎂','💎','🍫','🌶️'])[0]; b.querySelector('.plate-emoji').textContent=p; if(p==='🌶️'){ chintuBox.className='chintu-box spicy'; addReward(1,10,1); say('आह्ह! धोखा हो गया, बॉक्स में मिर्ची थी!', '', 'spicy-alert', 1.28, 0.92, ()=>startNewRound(false)); } else { chintuBox.className='chintu-box happy'; addReward(4,30,1); if(typeof confetti==='function') confetti({particleCount:75}); say('वाह! जादुई बॉक्स से बढ़िया इनाम निकला! चार कॉइन मिले!', '', 'magic-alert', 1.24, 0.92, ()=>startNewRound(false)); } });
+        b.addEventListener('click',()=>{ ensureAudio(); if(busy) return; busy=true; busyUntil=Date.now()+4000; b.classList.add('opened'); const p=shuffle(['🎂','💎','🍫','🌶️'])[0]; b.querySelector('.plate-emoji').textContent=p; if(p==='🌶️'){ chintuBox.className='chintu-box spicy'; addReward(1,10,1); say('आह्ह! धोखा हो गया, बॉक्स में मिर्ची थी!', '', 'spicy-alert', 1.28, 0.92, ()=>startNewRound(false)); } else { chintuBox.className='chintu-box happy'; addReward(4,30,1); if(typeof confetti==='function') confetti({particleCount:75}); say('वाह! जादुई बॉक्स से बढ़िया इनाम निकला! चार कॉइन मिले!', '', 'magic-alert', 1.24, 0.92, ()=>startNewRound(false)); } });
         tray.appendChild(b);
       }
     }
@@ -1140,6 +1150,7 @@
 
     // ======= NAV & GLOBAL BUTTONS =======
     function switchTab(id){
+      busy = false; busyUntil = 0;
       document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
       document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${id}`));
       if(id==='drive'){ renderVehicleStrip(); drawDriveFrame(); }
@@ -1158,7 +1169,7 @@
     document.getElementById('cleanLiveBtn').addEventListener('click',()=>shell.classList.toggle('clean-live'));
     document.getElementById('exitCleanBtn').addEventListener('click',()=>shell.classList.remove('clean-live'));
     let isLong=false;
-    document.getElementById('formatBtn').addEventListener('click',(e)=>{ isLong=!isLong; shell.classList.toggle('mode-long',isLong); e.target.textContent=isLong?'📱 9:16':'🖥️ 16:9'; if(window.AndroidTTS?.setOrientation) window.AndroidTTS.setOrientation(isLong?'landscape':'portrait'); });
+    document.getElementById('formatBtn').addEventListener('click',(e)=>{ isLong=!isLong; shell.classList.toggle('mode-long',isLong); e.target.textContent=isLong?'9:16':'16:9'; if(window.AndroidTTS?.setOrientation) window.AndroidTTS.setOrientation(isLong?'landscape':'portrait'); });
     document.getElementById('ytLiveBtn').addEventListener('click',()=>{ if(window.AndroidTTS?.openYouTubeLive) window.AndroidTTS.openYouTubeLive(); else showToast('YouTube ऐप → Go Live → Screen Share!'); });
     document.getElementById('cryBtn').addEventListener('click',()=>{ chintuBox.className='chintu-box crying'; say('अरे बच्चों! मुझे ज़ोरों से भूख लगी है!'); setTimeout(()=>chintuBox.className='chintu-box',2500); });
     document.getElementById('burpBtn').addEventListener('click',()=>{ chintuBox.className='chintu-box burping'; say('बुर्प्प! पेट भर गया!'); setTimeout(()=>chintuBox.className='chintu-box',1500); });
@@ -1210,7 +1221,7 @@
         showToast(msg || '🔴 रिकॉर्डिंग चालू है!');
       } else {
         stopRecUI();
-        recBtn.textContent = '📹 रिकॉर्ड';
+        recBtn.textContent = '📹';
         if (msg) showToast(msg);
       }
     };
@@ -1230,7 +1241,7 @@
       if (isRecActive) {
         if (mediaRecorder && mediaRecorder.state !== 'inactive') { try { mediaRecorder.stop(); } catch(e){} }
         stopRecUI();
-        recBtn.textContent = '📹 रिकॉर्ड';
+        recBtn.textContent = '📹';
         showToast('⏹️ रिकॉर्डिंग रुक गई!');
         return;
       }
@@ -1311,7 +1322,7 @@
     }
 
     function playOutroSpeech() {
-      ensureAudio();
+      ensureAudio(); busy = false; busyUntil = 0;
       settingsModal.classList.remove('open');
       chintuBox.className = 'chintu-box happy';
       if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 95, origin: { y: 0.4 } });
