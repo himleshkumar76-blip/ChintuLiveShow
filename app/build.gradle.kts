@@ -11,8 +11,8 @@ android {
         applicationId = "com.chintu.liveshow"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "7.0.1"
+        versionCode = 18
+        versionName = "7.0.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

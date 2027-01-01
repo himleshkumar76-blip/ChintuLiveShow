@@ -1362,6 +1362,30 @@
     document.getElementById('outroQuickBtn').addEventListener('click', playOutroSpeech);
 
     
+
+    // ======= AUTO-PAUSE WHEN MINIMIZED (No Background Sound/BGM!) =======
+    let wasBgmBeforePause = false;
+    window.onChintuAppPause = () => {
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e){} }
+      wasBgmBeforePause = bgmOn;
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      if (dRunning) { dRunning = false; if (dRaf) cancelAnimationFrame(dRaf); }
+      if (audioCtx && audioCtx.state === 'running') { try { audioCtx.suspend(); } catch(e){} }
+      stopCountdown && stopCountdown();
+      busy = false; busyUntil = 0;
+    };
+    window.onChintuAppResume = () => {
+      if (audioCtx && audioCtx.state === 'suspended' && !muted) { try { audioCtx.resume(); } catch(e){} }
+      if (wasBgmBeforePause && bgmOn && !bgmTimer) {
+        bgmTimer = setInterval(() => playGuitarPluck(GUITAR_NOTES[bgmStep++ % GUITAR_NOTES.length]), 460);
+      }
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.onChintuAppPause();
+      else window.onChintuAppResume();
+    });
+    window.addEventListener('pagehide', () => window.onChintuAppPause());
+
     // Single Clean Floating START Button
     const startFabWrap = document.getElementById('startFabWrap');
     const cleanStartBtn = document.getElementById('cleanStartBtn');

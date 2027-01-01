@@ -314,6 +314,25 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
     }
 
+
+    override fun onPause() {
+        super.onPause()
+        // Stop speaking & pause background JS/BGM/animations when minimized
+        tts?.stop()
+        if (!ScreenRecordService.isRecording) {
+            webView.onPause()
+            webView.pauseTimers()
+        }
+        webView.evaluateJavascript("window.onChintuAppPause && window.onChintuAppPause()", null)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        webView.onResume()
+        webView.resumeTimers()
+        webView.evaluateJavascript("window.onChintuAppResume && window.onChintuAppResume()", null)
+    }
+
     override fun onDestroy() {
         ScreenRecordService.onStateChange = null
         tts?.stop()
