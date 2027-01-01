@@ -2,15 +2,14 @@ package com.chintu.liveshow
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionManager
 import android.net.Uri
-import androidx.core.content.FileProvider
-import org.json.JSONObject
-import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
+import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -24,6 +23,11 @@ import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import org.json.JSONObject
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.Locale
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
@@ -32,15 +36,41 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private var ttsReady = false
     private var selectedVoiceName: String = ""
 
+    companion object {
+        private const val REQ_PERMISSIONS = 101
+        private const val REQ_MEDIA_PROJECTION = 202
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Request mic permission for live voiceover lip-sync
+        // Request mic (and notifications on Android 13+)
+        val perms = mutableListOf<String>()
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 101)
+            perms.add(Manifest.permission.RECORD_AUDIO)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            perms.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        if (perms.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, perms.toTypedArray(), REQ_PERMISSIONS)
+        }
+
+        ScreenRecordService.onStateChange = { state, msg ->
+            val safeState = state.replace("'", "")
+            val safeMsg = msg.replace("'", "").replace("\n", " ")
+            runOnUiThread {
+                webView.evaluateJavascript(
+                    "window.onChintuRecState && window.onChintuRecState('$safeState', '$safeMsg')",
+                    null
+                )
+            }
         }
 
         tts = TextToSpeech(this, this)
@@ -72,31 +102,33 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             tts?.setPitch(1.24f)
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {
-                    runOnUiThread { webView.evaluateJavascript("window.onChintuSpeakStart && window.onChintuSpeakStart()", null) }
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onChintuSpeakStart && window.onChintuSpeakStart()", null)
+                    }
                 }
                 override fun onDone(utteranceId: String?) {
-                    runOnUiThread { webView.evaluateJavascript("window.onChintuSpeakEnd && window.onChintuSpeakEnd()", null) }
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onChintuSpeakEnd && window.onChintuSpeakEnd()", null)
+                    }
                 }
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
-                    runOnUiThread { webView.evaluateJavascript("window.onChintuSpeakEnd && window.onChintuSpeakEnd()", null) }
+                    runOnUiThread {
+                        webView.evaluateJavascript("window.onChintuSpeakEnd && window.onChintuSpeakEnd()", null)
+                    }
                 }
             })
             ttsReady = true
         }
     }
 
-    /** Picks the highest-quality Hindi voice installed on this device (prefers neural/network voices). */
     private fun pickBestHindiVoice() {
         val voices = tts?.voices ?: return
-        val hindiVoices = voices.filter { v ->
-            v.locale.language.equals("hi", ignoreCase = true)
-        }
+        val hindiVoices = voices.filter { v -> v.locale.language.equals("hi", ignoreCase = true) }
         if (hindiVoices.isEmpty()) return
 
         val best: Voice = hindiVoices.maxByOrNull { v ->
-            var score = 0
-            score += v.quality
+            var score = v.quality
             val n = v.name.lowercase()
             if (n.contains("network") || n.contains("neural") || n.contains("wavenet")) score += 200
             if (n.contains("hid") || n.contains("hie") || n.contains("hia")) score += 40
@@ -106,6 +138,37 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         tts?.voice = best
         selectedVoiceName = best.name
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_MEDIA_PROJECTION) {
+            if (resultCode == Activity.RESULT_OK && data != null) {
+                val dm = resources.displayMetrics
+                val isLand = dm.widthPixels > dm.heightPixels
+                val w = if (isLand) 1280 else 720
+                val h = if (isLand) 720 else 1280
+                val svc = Intent(this, ScreenRecordService::class.java).apply {
+                    action = ScreenRecordService.ACTION_START
+                    putExtra(ScreenRecordService.EXTRA_RESULT_CODE, resultCode)
+                    putExtra(ScreenRecordService.EXTRA_RESULT_DATA, data)
+                    putExtra(ScreenRecordService.EXTRA_WIDTH, w)
+                    putExtra(ScreenRecordService.EXTRA_HEIGHT, h)
+                    putExtra(ScreenRecordService.EXTRA_DPI, dm.densityDpi)
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startForegroundService(svc)
+                } else {
+                    startService(svc)
+                }
+            } else {
+                webView.evaluateJavascript(
+                    "window.onChintuRecState && window.onChintuRecState('stopped', 'रिकॉर्डिंग कैंसल कर दी गई')",
+                    null
+                )
+            }
+        }
     }
 
     inner class AndroidTtsBridge {
@@ -123,12 +186,34 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
 
         @JavascriptInterface
-        fun openVoiceSettings() {
+        fun hasNativeRecorder(): Boolean = true
+
+        @JavascriptInterface
+        fun isNativeRecording(): Boolean = ScreenRecordService.isRecording
+
+        @JavascriptInterface
+        fun startScreenRecord() {
             runOnUiThread {
-                runCatching {
-                    startActivity(Intent("com.android.settings.TTS_SETTINGS"))
-                }
+                if (ScreenRecordService.isRecording) return@runOnUiThread
+                val mpm = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                @Suppress("DEPRECATION")
+                startActivityForResult(mpm.createScreenCaptureIntent(), REQ_MEDIA_PROJECTION)
             }
+        }
+
+        @JavascriptInterface
+        fun stopScreenRecord() {
+            runOnUiThread {
+                val svc = Intent(this@MainActivity, ScreenRecordService::class.java).apply {
+                    action = ScreenRecordService.ACTION_STOP
+                }
+                startService(svc)
+            }
+        }
+
+        @JavascriptInterface
+        fun openVoiceSettings() {
+            runOnUiThread { runCatching { startActivity(Intent("com.android.settings.TTS_SETTINGS")) } }
         }
 
         @JavascriptInterface
@@ -141,7 +226,6 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         @JavascriptInterface
         fun currentVoice(): String = selectedVoiceName
-
 
         @JavascriptInterface
         fun setOrientation(mode: String) {
@@ -231,6 +315,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     override fun onDestroy() {
+        ScreenRecordService.onStateChange = null
         tts?.stop()
         tts?.shutdown()
         super.onDestroy()

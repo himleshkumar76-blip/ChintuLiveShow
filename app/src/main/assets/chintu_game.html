@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>चिंटू और शेरू भाई v6.0 — Mega Kids World!</title>
+  <title>शेरू & चिंटू</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -281,17 +281,120 @@
     .game-shell.mode-long .stage { grid-area: stage; height: 100%; }
     .game-shell.mode-long .bubble-wrap { grid-area: bubble; align-self: end; }
     .game-shell.mode-long .tray { grid-area: tray; }
+
+    /* Visible Touch Hand Pointer & Ripple (for Screen Recording!) */
+    .tap-hand {
+      position: fixed; z-index: 9999; pointer-events: none;
+      font-size: 38px; line-height: 1;
+      transform: translate(-18%, -12%) scale(0.75) rotate(-12deg);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
+      animation: handTap 0.65s ease-out forwards;
+    }
+    @keyframes handTap {
+      0% { opacity: 0; transform: translate(-18%, -40%) scale(1.15) rotate(-10deg); }
+      28% { opacity: 1; transform: translate(-18%, -8%) scale(0.88) rotate(-18deg); }
+      55% { opacity: 1; transform: translate(-18%, -12%) scale(1.0) rotate(-12deg); }
+      100% { opacity: 0; transform: translate(-18%, -20%) scale(0.85) rotate(-10deg); }
+    }
+    .tap-ripple {
+      position: fixed; z-index: 9998; pointer-events: none;
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 4px solid #fde047;
+      background: rgba(254, 240, 138, 0.35);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: rippleOut 0.55s ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+    }
+    .pill-btn.rec-btn { background: #dc2626; color: #fff; font-weight: 900; }
+    .pill-btn.rec-btn.recording { background: #991b1b; animation: recPulse 1s infinite alternate; }
+    @keyframes recPulse { from{box-shadow:0 0 0 0 rgba(239,68,68,0.85)} to{box-shadow:0 0 0 6px rgba(239,68,68,0)} }
+
+    /* Creative Illustrated Background Upgrades */
+    .game-shell { background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 32%, #a7f3d0 58%, #4ade80 100%); }
+    .game-shell.world-jungle { background: linear-gradient(180deg, #059669 0%, #34d399 34%, #15803d 68%, #064e3b 100%); }
+    .game-shell.world-rainbow { background: linear-gradient(180deg, #f472b6 0%, #a78bfa 32%, #7dd3fc 62%, #bbf7d0 100%); }
+    .game-shell.world-night { background: linear-gradient(180deg, #020617 0%, #1e1b4b 38%, #312e81 72%, #1e293b 100%); }
+    .game-shell.world-candy { background: linear-gradient(180deg, #ec4899 0%, #f9a8d4 35%, #fef08a 68%, #fbcfe8 100%); }
+
+    .rainbow-arc {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      width: 340px; height: 170px; border-radius: 340px 340px 0 0;
+      background: conic-gradient(from 270deg at 50% 100%, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #a855f7, transparent 50%);
+      opacity: 0.42; pointer-events: none; z-index: 0;
+      -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 0 58%, black 59% 100%);
+      mask-image: radial-gradient(circle at 50% 100%, transparent 0 58%, black 59% 100%);
+    }
+    .game-shell.world-night .rainbow-arc,
+    .game-shell.world-jungle .rainbow-arc { opacity: 0; }
+    .game-shell.world-rainbow .rainbow-arc { opacity: 0.78; }
+
+    .bg-deco { position: absolute; pointer-events: none; z-index: 1; font-size: 28px; opacity: 0.85; animation: sway 4s ease-in-out infinite alternate; }
+    @keyframes sway { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+
+    /* Settings Modal */
+    .settings-modal {
+      position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,0.68);
+      backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .settings-modal.open { display: flex; }
+    .settings-card {
+      width: 100%; max-width: 360px; max-height: 86dvh; overflow-y: auto;
+      background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
+      border: 3.5px solid #f59e0b; border-radius: 24px; padding: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .set-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .set-title { font-size: 17px; font-weight: 900; color: #9a3412; }
+    .set-close { border: none; cursor: pointer; background: #ef4444; color: #fff; font-weight: 900; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; }
+    .set-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; border: 2px solid #fde68a; border-radius: 14px; padding: 9px 11px; margin-bottom: 7px;
+      font-size: 12.5px; font-weight: 800; color: #1e293b;
+    }
+    .toggle-pill { border: none; cursor: pointer; border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 900; background: #cbd5e1; color: #334155; }
+    .toggle-pill.on { background: #10b981; color: #fff; }
+    .bg-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
+    .bg-chip { border: 2px solid #cbd5e1; background: #fff; border-radius: 12px; padding: 7px 6px; cursor: pointer; font-size: 11px; font-weight: 800; color: #0f172a; }
+    .bg-chip.active { border-color: #f59e0b; background: #fef3c7; }
+    .outro-btn { width: 100%; border: none; cursor: pointer; background: linear-gradient(135deg, #ec4899, #f97316); color: #fff; font-size: 13px; font-weight: 900; padding: 10px; border-radius: 14px; margin-top: 6px; }
+
+    /* Minimal Floating START Button on Live Home Screen */
+    .start-fab-wrap {
+      position: fixed; inset: 0; z-index: 80;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(4px);
+    }
+    .start-fab-wrap.hidden { display: none; }
+    .start-fab {
+      pointer-events: auto; border: 2.5px solid #fff; cursor: pointer;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff; font-size: 16px; font-weight: 900; letter-spacing: 0.4px;
+      padding: 10px 26px; border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35), 0 0 0 4px rgba(34,197,94,0.28);
+      animation: startPulse 1.6s ease-in-out infinite;
+    }
+    .start-fab:active { transform: scale(0.94); }
+    @keyframes startPulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
   </style>
 </head>
 <body>
   <div class="game-shell" id="shell">
-    <div class="sky-decor"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
+    <div class="sky-decor"><div class="sun"></div><div class="rainbow-arc"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="bg-deco" style="bottom:188px;left:8px;font-size:38px">🌳</div><div class="bg-deco" style="bottom:182px;right:8px;font-size:36px;animation-delay:.6s">🌴</div><div class="bg-deco" style="bottom:164px;left:46px;font-size:20px">🌻</div><div class="bg-deco" style="bottom:164px;right:52px;font-size:20px">🌺</div><div class="bg-deco" style="top:128px;left:34px;font-size:18px">🦋</div><div class="bg-deco" style="top:114px;right:38px;font-size:18px;animation-delay:.9s">✨</div></div>
     <div class="meadow-bg"><div class="hill h1"></div><div class="hill h2"></div><div class="ground"></div><div class="path"></div></div>
     <div class="toast-msg" id="toastMsg">कॉइन मिले!</div>
 
     <!-- Top Persistent Bar -->
     <div class="top-bar">
       <div class="hud-left">
+        <button id="recBtn" class="pill-btn rec-btn">📹 रिकॉर्ड</button>
         <button id="ytLiveBtn" class="pill-btn" style="background:#ef233c;color:#fff">▶ Live</button>
         <div class="score-pill coin-pill">🪙 <span id="coinText">0</span></div>
         <div class="score-pill">⭐ <span id="scoreText">0</span></div>
@@ -299,6 +402,8 @@
       <div class="controls">
         <button id="muteBtn" class="pill-btn">🔊</button>
         <button id="formatBtn" class="pill-btn" style="background:#6d28d9;color:#fff">🖥️ 16:9</button>
+        <button id="outroQuickBtn" class="pill-btn" style="background:#ec4899;color:#fff" title="वीडियो एंडिंग बोलो">🎬 बाय</button>
+        <button id="settingsBtn" class="pill-btn" style="background:#0f172a;color:#fde047" title="सेटिंग्स">⚙️</button>
         <button id="cleanLiveBtn" class="pill-btn">✨</button>
       </div>
     </div>
@@ -455,21 +560,49 @@
     <button class="exit-clean" id="exitCleanBtn">Show Bar</button>
   </div>
 
-  <!-- Start Overlay -->
-  <div class="start-overlay" id="startOverlay">
-    <div class="start-card">
-      <div style="font-size:44px">🦁🚗📚🎁🔍</div>
-      <div class="start-title">शेरू & चिंटू Mega World v6!</div>
-      <div style="font-size:11.5px;font-weight:700;color:#475569">अब पूरा हिंदी वर्णमाला, A-Z, 1-20, जंगल गाड़ी रेस, 8 कैरेक्टर और Talking Fun!</div>
-      <div class="start-badges">
-        <span class="s-badge">🚗 जंगल गाड़ी रेस (6 गाड़ियाँ)</span>
-        <span class="s-badge">🗣️ मेरी बात दोहराओ</span>
-        <span class="s-badge">🦁 8 सुपर कैरेक्टर</span>
-        <span class="s-badge">📚 अ-अः, क-ज्ञ, A-Z, 1-20</span>
-        <span class="s-badge">👆 सिर/पेट/पैर टच रिएक्शन</span>
+  
+
+  <!-- Settings Modal (ON/OFF controls, Guitar BGM, Backgrounds & Honest Recording Note) -->
+  <div class="settings-modal" id="settingsModal">
+    <div class="settings-card">
+      <div class="set-head">
+        <div class="set-title">⚙️ ऐप सेटिंग्स</div>
+        <button class="set-close" id="closeSettingsBtn">✕</button>
       </div>
-      <button class="play-btn" id="startBtn">धमाकेदार शुरुआत करें ▶</button>
+      <div class="set-row">
+        <span>👆 टच हाथ पॉइंटर</span>
+        <button class="toggle-pill on" id="setHandToggle">ON</button>
+      </div>
+      <div class="set-row">
+        <span>🎸 गिटार बैकग्राउंड म्यूज़िक</span>
+        <button class="toggle-pill" id="setBgmToggle">OFF</button>
+      </div>
+      <div class="set-row">
+        <span>🔊 गेम आवाज़ (Voice & SFX)</span>
+        <button class="toggle-pill on" id="setSoundToggle">ON</button>
+      </div>
+      <div style="background:#fff;border:2px solid #fde68a;border-radius:14px;padding:9px 11px;margin-bottom:7px;">
+        <div style="font-size:12px;font-weight:900;color:#1e293b">🎨 सुंदर बैकग्राउंड चुनें</div>
+        <div class="bg-chips" id="setBgChips">
+          <button class="bg-chip active" data-bg="meadow">🌞 सुहाना बगीचा</button>
+          <button class="bg-chip" data-bg="jungle">🌴 घना जंगल</button>
+          <button class="bg-chip" data-bg="rainbow">🌈 इंद्रधनुष दुनिया</button>
+          <button class="bg-chip" data-bg="night">🌙 सितारों वाली रात</button>
+          <button class="bg-chip" data-bg="candy">🍭 कैंडी लैंड</button>
+        </div>
+      </div>
+      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:8px 10px;font-size:10.5px;font-weight:700;color:#7f1d1d;line-height:1.38;">
+        <b>📹 स्क्रीन रिकॉर्डिंग कहाँ सेव होती है?</b><br/>
+        • <b>Canvas प्रीव्यू में</b> वीडियो सेव नहीं होता।<br/>
+        • <b>Android APK v7.0 में</b> ऊपर <b>📹 रिकॉर्ड</b> दबाकर असली MP4 वीडियो सीधे <b>Gallery → Movies/ChintuLiveShow</b> में सेव करें!
+      </div>
+      <button class="outro-btn" id="setOutroBtn">🎬 वीडियो एंडिंग (बाय-बाय + लाइक बोलो!)</button>
     </div>
+  </div>
+
+
+  <div class="start-fab-wrap" id="startFabWrap">
+    <button class="start-fab" id="cleanStartBtn">▶ START</button>
   </div>
 
   <script>
@@ -645,11 +778,31 @@
       g.gain.setValueAtTime(v, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
       o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d);
     }
-    function say(hi, en='', mood='', pitch=1.24, rate=0.94) {
+    let speechDoneCb = null, speechFallbackTimer = null;
+    function finishSpeech() {
+      clearTimeout(speechFallbackTimer);
+      speechFallbackTimer = null;
+      const cb = speechDoneCb;
+      speechDoneCb = null;
+      if (cb) setTimeout(cb, 480);
+    }
+    window.onChintuSpeakStart = () => {};
+    window.onChintuSpeakEnd = () => { finishSpeech(); };
+    window.onChintuUpdateMsg = (m) => { hiPrompt.textContent = m; showToast(m); };
+
+    function say(hi, en='', mood='', pitch=1.24, rate=0.92, onDone=null) {
       hiPrompt.textContent = hi; if (en) enPrompt.textContent = en;
       speechBubble.className = `speech-bubble${mood ? ' '+mood : ''}`;
-      if (muted) return;
-      if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') { try { window.AndroidTTS.speak(hi); return; } catch(e){} }
+      clearTimeout(speechFallbackTimer);
+      speechDoneCb = typeof onDone === 'function' ? onDone : null;
+      if (muted) { if (speechDoneCb) finishSpeech(); return; }
+      // Safe fallback duration based on Hindi sentence length so flow never freezes
+      const estMs = Math.max(2600, Math.min(7200, hi.length * 110 + 1200));
+      if (speechDoneCb) speechFallbackTimer = setTimeout(finishSpeech, estMs);
+
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+        try { window.AndroidTTS.speak(hi); return; } catch(e){}
+      }
       if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
@@ -657,8 +810,10 @@
         u.lang = 'hi-IN'; u.rate = rate; u.pitch = pitch;
         const hv = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
         if (hv) u.voice = hv;
+        u.onend = () => finishSpeech();
+        u.onerror = () => finishSpeech();
         window.speechSynthesis.speak(u);
-      } catch(e){}
+      } catch(e){ if (speechDoneCb) finishSpeech(); }
     }
     function addReward(coins, xp, wins=1) {
       state.coins += coins; state.xp += xp; state.wins += wins;
@@ -777,18 +932,18 @@
           if (it.prank) {
             busy = true; chintuBox.className = `chintu-box ${it.prank==='spicy'?'spicy':it.prank==='sour'?'sour':'yuck'}`;
             playTone(it.prank==='spicy'?760:220, 0.25, 'sawtooth', 0.14);
-            say(`आह्ह! मुझे ${it.hi} नहीं, ${currentTarget.hi} दो!`, 'Oh no!', `${it.prank}-alert`);
-            setTimeout(()=>{ busy=false; chintuBox.className='chintu-box'; }, 2400); return;
+            say(`आह्ह! मुझे ${it.hi} नहीं, ${currentTarget.hi} दो!`, 'Oh no!', `${it.prank}-alert`, 1.24, 0.92, ()=>{ busy=false; chintuBox.className='chintu-box'; }); return;
           }
           if (it.id === currentTarget.id) {
             busy = true; state.score++; bellyLevel = Math.min(8, bellyLevel + it.fill);
             eatSnack.textContent = it.emoji; sipCup.textContent = it.emoji;
             chintuBox.className = it.type==='drink'?'chintu-box drinking':'chintu-box eating';
-            say(`अम अम अम! वाह ${it.hi}! थैंक यू दोस्त! (+2 🪙)`, 'Yummy!');
             addReward(2, 25, 1); updateBelly();
             if (typeof confetti==='function') confetti({particleCount:55,spread:70});
-            if (bellyLevel>=8) { setTimeout(()=>{ bellyLevel=0; updateBelly(); say('बुर्प्प! पेट गुब्बारा हो गया!'); startNewRound(false); }, 2000); }
-            else setTimeout(()=>startNewRound(false), 2100);
+            say(`अम अम अम! वाह ${it.hi}! थैंक यू दोस्त!`, 'Yummy!', '', 1.24, 0.92, () => {
+              if (bellyLevel>=8) { bellyLevel=0; updateBelly(); say('बुर्प्प! पेट गुब्बारा हो गया! अब फिर से खिलाओ!', '', '', 1.15, 0.9, ()=>startNewRound(false)); }
+              else startNewRound(false);
+            });
           } else { say(`अरे नहीं! यह तो ${it.hi} है — मुझे ${currentTarget.hi} चाहिए!`); }
         });
         tray.appendChild(b);
@@ -803,7 +958,7 @@
       currentOptions.forEach((it,i)=>{
         const b = document.createElement('button'); b.className='plate';
         b.innerHTML = `<span class="plate-num">${i+1}</span><div class="plate-emoji">${it.emoji}</div><div class="plate-hi">${it.hi}</div>`;
-        b.addEventListener('click',()=>{ ensureAudio(); if (i===oddIndex){ state.score++; oddLevel++; addReward(3,30,1); say('शाबाश! बिल्कुल सही! (+3 🪙)'); if(typeof confetti==='function') confetti({particleCount:65}); setTimeout(()=>startNewRound(false),1600); } else say('गलत! फिर से ढूँढो!'); });
+        b.addEventListener('click',()=>{ ensureAudio(); if (i===oddIndex){ state.score++; oddLevel++; addReward(3,30,1); if(typeof confetti==='function') confetti({particleCount:65}); say('शाबाश! बिल्कुल सही जवाब! तुम्हें तीन कॉइन मिले!', 'Correct!', '', 1.24, 0.92, ()=>startNewRound(false)); } else say('गलत! फिर से ढूँढो!'); });
         tray.appendChild(b);
       });
     }
@@ -813,7 +968,7 @@
       for(let i=0;i<3;i++){
         const b=document.createElement('button'); b.className='plate magic-box';
         b.innerHTML=`<span class="plate-num">${i+1}</span><div class="plate-emoji">🎁</div><div class="plate-hi">बॉक्स ${i+1}</div>`;
-        b.addEventListener('click',()=>{ ensureAudio(); if(busy) return; busy=true; b.classList.add('opened'); const p=shuffle(['🎂','💎','🍫','🌶️'])[0]; b.querySelector('.plate-emoji').textContent=p; if(p==='🌶️'){ chintuBox.className='chintu-box spicy'; say('आह्ह! मिर्ची प्रैंक!'); addReward(1,10,1);} else { chintuBox.className='chintu-box happy'; say(`वाह! ${p} निकला! +4 कॉइन!`); addReward(4,30,1); if(typeof confetti==='function') confetti({particleCount:75}); } setTimeout(()=>startNewRound(false),2100); });
+        b.addEventListener('click',()=>{ ensureAudio(); if(busy) return; busy=true; b.classList.add('opened'); const p=shuffle(['🎂','💎','🍫','🌶️'])[0]; b.querySelector('.plate-emoji').textContent=p; if(p==='🌶️'){ chintuBox.className='chintu-box spicy'; addReward(1,10,1); say('आह्ह! धोखा हो गया, बॉक्स में मिर्ची थी!', '', 'spicy-alert', 1.28, 0.92, ()=>startNewRound(false)); } else { chintuBox.className='chintu-box happy'; addReward(4,30,1); if(typeof confetti==='function') confetti({particleCount:75}); say('वाह! जादुई बॉक्स से बढ़िया इनाम निकला! चार कॉइन मिले!', '', 'magic-alert', 1.24, 0.92, ()=>startNewRound(false)); } });
         tray.appendChild(b);
       }
     }
@@ -825,7 +980,7 @@
       shuffle([...bossOrder, PRANK_ITEMS[0]]).forEach((it,i)=>{
         const b=document.createElement('button'); b.className=`plate${it.prank?' prank-card':''}`;
         b.innerHTML=`<span class="plate-num">${i+1}</span><div class="plate-emoji">${it.emoji}</div><div class="plate-hi">${it.hi}</div>`;
-        b.addEventListener('click',()=>{ ensureAudio(); if(it.id===bossOrder[bossProgress]?.id){ bossProgress++; if(bossProgress>=3){ state.score+=2; addReward(5,45,1); say('बॉस बर्गर तैयार! +5 कॉइन! 🎉'); if(typeof confetti==='function') confetti({particleCount:85}); setTimeout(()=>startNewRound(false),1900);} else say(`अगला ${bossOrder[bossProgress].hi} दो!`); } else say(`पहले ${bossOrder[bossProgress].hi} दो!`); });
+        b.addEventListener('click',()=>{ ensureAudio(); if(it.id===bossOrder[bossProgress]?.id){ bossProgress++; if(bossProgress>=3){ state.score+=2; addReward(5,45,1); if(typeof confetti==='function') confetti({particleCount:85}); say('वाह! मेगा बॉस बर्गर तैयार! पूरे पाँच कॉइन मिले!', 'BOSS WIN!', '', 1.24, 0.92, ()=>startNewRound(false));} else say(`अगला ${bossOrder[bossProgress].hi} दो!`); } else say(`पहले ${bossOrder[bossProgress].hi} दो!`); });
         tray.appendChild(b);
       });
     }
@@ -840,7 +995,7 @@
       memCards.forEach(c=>{
         const b=document.createElement('button'); b.className=`plate mem-card${c.f?' flipped':''}${c.m?' matched':''}`;
         b.innerHTML=`<div class="plate-emoji">${c.f||c.m?c.item.emoji:'❓'}</div>`;
-        b.addEventListener('click',()=>{ ensureAudio(); if(c.f||c.m||memFlipped.length>=2) return; c.f=true; memFlipped.push(c); renderMem(); if(memFlipped.length===2){ const [a,x]=memFlipped; if(a.item.id===x.item.id){ a.m=x.m=true; memFlipped=[]; memMatches++; if(memMatches>=3){ addReward(4,35,1); say('मेमोरी जीत! +4 कॉइन!'); setTimeout(()=>startNewRound(false),1600);} renderMem(); } else setTimeout(()=>{a.f=x.f=false;memFlipped=[];renderMem();},650); } });
+        b.addEventListener('click',()=>{ ensureAudio(); if(c.f||c.m||memFlipped.length>=2) return; c.f=true; memFlipped.push(c); renderMem(); if(memFlipped.length===2){ const [a,x]=memFlipped; if(a.item.id===x.item.id){ a.m=x.m=true; memFlipped=[]; memMatches++; if(memMatches>=3){ addReward(4,35,1); say('कमाल कर दिया! सारे जोड़े मिल गए! चार कॉइन मिले!', 'Memory Win!', '', 1.24, 0.92, ()=>startNewRound(false));} renderMem(); } else setTimeout(()=>{a.f=x.f=false;memFlipped=[];renderMem();},650); } });
         tray.appendChild(b);
       });
     }
@@ -919,7 +1074,7 @@
       shuffle([guessTarget, ...shuffle(YUMMY_ITEMS.filter(x=>x.id!==guessTarget.id)).slice(0,3)]).forEach((o,i)=>{
         const b=document.createElement('button'); b.className='guess-btn';
         b.innerHTML=`<span class="plate-num">${i+1}</span><div style="font-size:30px">${o.emoji}</div><div style="font-size:10.5px">${o.hi}</div>`;
-        b.addEventListener('click',()=>{ ensureAudio(); if(guessSolved) return; if(o.id===guessTarget.id){ guessSolved=true; b.classList.add('correct'); peekStage.classList.add('revealed'); addReward(2,20,1); say(`वाह! सही पहचाना — ${guessTarget.hi}! +2 कॉइन!`); if(typeof confetti==='function') confetti({particleCount:60}); setTimeout(startGuess,1800); } else { b.classList.add('wrong'); say('फिर से हिंट पढ़ो!'); } });
+        b.addEventListener('click',()=>{ ensureAudio(); if(guessSolved) return; if(o.id===guessTarget.id){ guessSolved=true; b.classList.add('correct'); peekStage.classList.add('revealed'); addReward(2,20,1); if(typeof confetti==='function') confetti({particleCount:60}); say(`वाह! सही पहचाना — यह ${guessTarget.hi} था! दो कॉइन मिले!`, '', '', 1.24, 0.92, ()=>startGuess()); } else { b.classList.add('wrong'); say('फिर से हिंट पढ़ो!'); } });
         g.appendChild(b);
       });
     }
@@ -998,7 +1153,7 @@
 
     document.getElementById('permLikeBtn').addEventListener('click',()=>{ ensureAudio(); say('दोस्तों! वीडियो अच्छा लगे तो लाइक और सब्सक्राइब ज़रूर करो!'); showToast('👍 लाइक करो! धन्यवाद!'); if(typeof confetti==='function') confetti({particleCount:35,spread:60,origin:{y:0.2}}); });
     document.getElementById('permShareBtn').addEventListener('click',()=>{ ensureAudio(); say('अपने दोस्तों को भी यह गेम शेयर करो!'); if(navigator.share){ navigator.share({title:'शेरू और चिंटू गेम',text:'बच्चों का सबसे मज़ेदार हिंदी गेम!'}).catch(()=>{}); } else showToast('📤 लिंक शेयर करें!'); });
-    document.getElementById('startBtn').addEventListener('click',()=>{ ensureAudio(); document.getElementById('startOverlay').style.display='none'; startNewRound(true); });
+    const _sb = document.getElementById('startBtn'); if(_sb) _sb.addEventListener('click',()=>{ ensureAudio(); startNewRound(true); });
     document.getElementById('muteBtn').addEventListener('click',(e)=>{ muted=!muted; e.target.textContent=muted?'🔇':'🔊'; });
     document.getElementById('cleanLiveBtn').addEventListener('click',()=>shell.classList.toggle('clean-live'));
     document.getElementById('exitCleanBtn').addEventListener('click',()=>shell.classList.remove('clean-live'));
@@ -1011,7 +1166,203 @@
     document.getElementById('voiceSettingsBtn').addEventListener('click',()=>{ if(window.AndroidTTS?.openVoiceSettings) window.AndroidTTS.openVoiceSettings(); else showToast('Android APK में हिंदी वॉइस चुनें!'); });
     document.getElementById('updateAppBtn').addEventListener('click',()=>{ if(window.AndroidTTS?.checkUpdate) window.AndroidTTS.checkUpdate(); else showToast('अपडेट Android APK में चलता है!'); });
 
-    saveState(); applyWorld(); renderCharacterSvg();
+    
+    // ======= VISIBLE TOUCH HAND POINTER (FOR RECORDING!) =======
+    let showTouchHand = true;
+    const handToggleBtn = document.getElementById('handToggleBtn');
+    if (handToggleBtn) {
+      handToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showTouchHand = !showTouchHand;
+        handToggleBtn.classList.toggle('on', showTouchHand);
+        handToggleBtn.textContent = showTouchHand ? '👆 हाथ ON' : '👆 हाथ OFF';
+      });
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (!showTouchHand) return;
+      const rip = document.createElement('div');
+      rip.className = 'tap-ripple';
+      rip.style.left = `${e.clientX}px`; rip.style.top = `${e.clientY}px`;
+      document.body.appendChild(rip);
+      const hand = document.createElement('div');
+      hand.className = 'tap-hand';
+      hand.textContent = '👆';
+      hand.style.left = `${e.clientX}px`; hand.style.top = `${e.clientY}px`;
+      document.body.appendChild(hand);
+      setTimeout(() => { rip.remove(); hand.remove(); }, 680);
+    }, { passive: true });
+
+    // ======= TOP-BAR SCREEN RECORDING BUTTON (🔴 REC) =======
+    const recBtn = document.getElementById('recBtn');
+    let mediaRecorder = null, recChunks = [], recTimer = null, recSec = 0, isRecActive = false;
+    function formatRecTime(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+    function stopRecUI() {
+      isRecActive = false; clearInterval(recTimer);
+      recBtn.classList.remove('recording'); recBtn.textContent = '🔴 REC';
+    }
+    window.onChintuRecState = (recState, msg) => {
+      if (recState === 'recording') {
+        isRecActive = true; recSec = 0;
+        clearInterval(recTimer);
+        recBtn.classList.add('recording');
+        recBtn.textContent = '⏹ 00:00';
+        recTimer = setInterval(() => { recSec++; recBtn.textContent = `⏹ ${formatRecTime(recSec)}`; }, 1000);
+        showToast(msg || '🔴 रिकॉर्डिंग चालू है!');
+      } else {
+        stopRecUI();
+        recBtn.textContent = '📹 रिकॉर्ड';
+        if (msg) showToast(msg);
+      }
+    };
+
+    recBtn.addEventListener('click', async () => {
+      ensureAudio();
+      // Native Android APK Screen Recorder (MediaProjection + MP4 Gallery Save!)
+      if (window.AndroidTTS && typeof window.AndroidTTS.hasNativeRecorder === 'function' && window.AndroidTTS.hasNativeRecorder()) {
+        if (isRecActive || (typeof window.AndroidTTS.isNativeRecording === 'function' && window.AndroidTTS.isNativeRecording())) {
+          showToast('सेव हो रहा है...');
+          window.AndroidTTS.stopScreenRecord();
+        } else {
+          window.AndroidTTS.startScreenRecord();
+        }
+        return;
+      }
+      if (isRecActive) {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') { try { mediaRecorder.stop(); } catch(e){} }
+        stopRecUI();
+        recBtn.textContent = '📹 रिकॉर्ड';
+        showToast('⏹️ रिकॉर्डिंग रुक गई!');
+        return;
+      }
+      // 1) Try native browser Screen Recording (Chrome/Desktop/Supported Web)
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function') {
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          recChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) recChunks.push(ev.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recChunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `sheru_chintu_${Date.now()}.webm`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            stream.getTracks().forEach(t => t.stop());
+            stopRecUI();
+            showToast('✅ वीडियो Downloads में सेव हो गया!');
+          };
+          mediaRecorder.start();
+          isRecActive = true; recSec = 0;
+          recBtn.classList.add('recording');
+          recBtn.textContent = '⏹ 00:00';
+          recTimer = setInterval(() => { recSec++; recBtn.textContent = `⏹ ${formatRecTime(recSec)}`; }, 1000);
+          return;
+        } catch(e) {
+          showToast('रिकॉर्डिंग शुरू नहीं हुई');
+          return;
+        }
+      }
+      // Honest behavior: Never fake a recording timer when the browser/WebView cannot save video!
+      showToast('📱 इस डिवाइस में ऐप से सीधे वीडियो सेव नहीं होता — ऊपर से फोन का Screen Recorder चालू करें!');
+      settingsModal.classList.add('open');
+    });
+
+    
+    // ======= SETTINGS, GUITAR BGM, BACKGROUNDS & OUTRO =======
+    const settingsModal = document.getElementById('settingsModal');
+    const setHandToggle = document.getElementById('setHandToggle');
+    const setBgmToggle = document.getElementById('setBgmToggle');
+    const setSoundToggle = document.getElementById('setSoundToggle');
+    let bgmOn = false, bgmTimer = null, bgmStep = 0;
+
+    // Gentle acoustic guitar-style plucked melody (C - G - Am - F kids loop!)
+    const GUITAR_NOTES = [
+      261.63, 329.63, 392.00, 329.63, // C
+      196.00, 246.94, 392.00, 246.94, // G
+      220.00, 261.63, 329.63, 261.63, // Am
+      174.61, 220.00, 349.23, 220.00  // F
+    ];
+    function playGuitarPluck(freq) {
+      if (!bgmOn || muted || !audioCtx) return;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(0.055, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.48);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 0.5);
+    }
+    function toggleBgm() {
+      ensureAudio();
+      bgmOn = !bgmOn;
+      setBgmToggle.classList.toggle('on', bgmOn);
+      setBgmToggle.textContent = bgmOn ? 'ON' : 'OFF';
+      clearInterval(bgmTimer);
+      if (bgmOn) {
+        bgmStep = 0;
+        playGuitarPluck(GUITAR_NOTES[bgmStep++ % GUITAR_NOTES.length]);
+        bgmTimer = setInterval(() => playGuitarPluck(GUITAR_NOTES[bgmStep++ % GUITAR_NOTES.length]), 460);
+        showToast('🎸 गिटार म्यूज़िक चालू!');
+      } else {
+        showToast('🔇 म्यूज़िक बंद');
+      }
+    }
+
+    function playOutroSpeech() {
+      ensureAudio();
+      settingsModal.classList.remove('open');
+      chintuBox.className = 'chintu-box happy';
+      if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 95, origin: { y: 0.4 } });
+      say('दोस्तों! आज खेलने में बहुत मज़ा आया! वीडियो को लाइक करो, शेयर करो और चैनल सब्सक्राइब करना मत भूलना! मिलेंगे अगले वीडियो में, बाय बाय!');
+      setTimeout(() => { chintuBox.className = 'chintu-box'; }, 4200);
+    }
+
+    document.getElementById('settingsBtn').addEventListener('click', () => { ensureAudio(); settingsModal.classList.add('open'); });
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
+
+    setHandToggle.addEventListener('click', () => {
+      showTouchHand = !showTouchHand;
+      setHandToggle.classList.toggle('on', showTouchHand);
+      setHandToggle.textContent = showTouchHand ? 'ON' : 'OFF';
+      showToast(showTouchHand ? '👆 टच हाथ चालू' : 'टच हाथ बंद');
+    });
+    setBgmToggle.addEventListener('click', toggleBgm);
+    setSoundToggle.addEventListener('click', () => {
+      muted = !muted;
+      setSoundToggle.classList.toggle('on', !muted);
+      setSoundToggle.textContent = muted ? 'OFF' : 'ON';
+      document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+    });
+    document.querySelectorAll('#setBgChips .bg-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        ensureAudio();
+        const bgId = ch.dataset.bg;
+        state.activeWorld = bgId;
+        if (!state.ownedWorlds.includes(bgId)) state.ownedWorlds.push(bgId);
+        saveState(); applyWorld();
+        document.querySelectorAll('#setBgChips .bg-chip').forEach(x => x.classList.toggle('active', x === ch));
+        showToast(`🎨 बैकग्राउंड बदल गया!`);
+      });
+    });
+    document.getElementById('setOutroBtn').addEventListener('click', playOutroSpeech);
+    document.getElementById('outroQuickBtn').addEventListener('click', playOutroSpeech);
+
+    
+    // Single Clean Floating START Button
+    const startFabWrap = document.getElementById('startFabWrap');
+    const cleanStartBtn = document.getElementById('cleanStartBtn');
+    if (cleanStartBtn) {
+      cleanStartBtn.addEventListener('click', () => {
+        ensureAudio();
+        startFabWrap.classList.add('hidden');
+        startNewRound(true);
+      });
+    }
+
+    saveState(); applyWorld(); renderCharacterSvg(); { const prevM = muted; muted = true; startNewRound(true); muted = prevM; }
   </script>
 </body>
 </html>
